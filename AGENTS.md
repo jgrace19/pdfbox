@@ -169,3 +169,13 @@ in `README.md`; this section only covers environment gotchas.
   the CLI `debug` subcommand is only registered in non-headless environments.
 - A full `mvn clean install` compiles and tests every module and can take a
   while; use `-pl <module>` (e.g. `-pl fontbox`) to build/test a single module.
+- **Full test suite & known network-only failures.** `mvn test` runs ~2048
+  tests across the modules. All library modules (`io`, `fontbox`, `xmpbox`, the
+  `pdfbox` core, `tools`, layout) pass. Under the restricted egress, the only
+  failures are in the `examples` module: `TestCreateSignature.testCRL` and
+  `TestCreateSignature.testAddValidationInformation`. These are **not code
+  defects** — they download certificate revocation lists / timestamp-authority
+  chains from external hosts (e.g. `crl.geotrust.com`) that are not on the
+  egress allowlist, so they fail with `FileNotFoundException`/no-issuer-cert.
+  Skip them with `-pl '!examples'` or `-Dtest='!TestCreateSignature'` when you
+  need a fully green run without external network access.
