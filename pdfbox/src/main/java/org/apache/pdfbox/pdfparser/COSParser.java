@@ -769,7 +769,7 @@ public class COSParser extends BaseParser implements ICOSParser
             // we have case with a second 'endstream' before endobj
             if (!endObjectKey.startsWith(ENDOBJ_STRING) && endObjectKey.startsWith(ENDSTREAM_STRING))
             {
-                endObjectKey = endObjectKey.substring(9).strip();
+                endObjectKey = endObjectKey.substring(9).trim();
                 if (endObjectKey.isEmpty())
                 {
                     // no other characters in extra endstream line
@@ -1560,7 +1560,7 @@ public class COSParser extends BaseParser implements ICOSParser
         //read "trailer"
         long currentOffset = source.getPosition();
         String nextLine = readLine();
-        if( !nextLine.strip().equals( "trailer" ) )
+        if( !nextLine.trim().equals( "trailer" ) )
         {
             // in some cases the EOL is missing and the trailer immediately
             // continues with "<<" or with a blank character
@@ -1710,7 +1710,7 @@ public class COSParser extends BaseParser implements ICOSParser
             return false;
         }
         String xref = readString();
-        if( !xref.strip().equals( "xref" ) )
+        if( !xref.trim().equals( "xref" ) )
         {
             return false;
         }

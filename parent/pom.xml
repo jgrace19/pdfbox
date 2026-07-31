@@ -154,7 +154,7 @@
       <plugin>
           <groupId>com.googlecode.maven-download-plugin</groupId>
           <artifactId>download-maven-plugin</artifactId>
-          <!-- can't update to 1.10.0, needs jdk11 -->
+          <!-- deferred: can update to 1.10.0+ now that Java 11 is the floor -->
           <version>1.9.0</version>
           <configuration>
               <skip>${skipTests}</skip>
@@ -238,7 +238,7 @@
                 <plugin>
                     <groupId>org.owasp</groupId>
                     <artifactId>dependency-check-maven</artifactId>
-                    <!-- can't update to 11, this needs jdk11 -->
+                    <!-- deferred: can update to 11+ now that Java 11 is the floor -->
                     <version>10.0.4</version>
                     <configuration>
                         <skip>true</skip>

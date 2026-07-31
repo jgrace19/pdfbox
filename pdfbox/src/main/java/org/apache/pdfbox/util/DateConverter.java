@@ -453,7 +453,7 @@ public final class DateConverter
         else if ( ! hadGMT)
         {
             // try to process as a name; "GMT" or "UTC" has already been processed
-            String tzText = text.substring(initialWhere.getIndex()).strip();
+            String tzText = text.substring(initialWhere.getIndex()).trim();
             tz = TimeZone.getTimeZone(tzText);
             // getTimeZone returns "GMT" for unknown ids
             if ("GMT".equals(tz.getID()))  
@@ -620,7 +620,7 @@ public final class DateConverter
      */
     private static Calendar parseDate(String text, ParsePosition initialWhere)
     {
-        if (text == null || text.isEmpty() || "D:".equals(text.strip()))
+        if (text == null || text.isEmpty() || "D:".equals(text.trim()))
         {
             return null;
         }
@@ -718,7 +718,7 @@ public final class DateConverter
      */
     public static Calendar toCalendar(String text)
     {
-        if (text == null || text.isBlank())
+        if (text == null || text.trim().isEmpty())
         {
             return null;
         }
