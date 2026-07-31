@@ -55,6 +55,10 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
+    <!-- Raises the Apache parent (org.apache:apache) Java floor from 8 to 11.
+         Drives maven.compiler.release and requireJavaVersion via minimalJavaBuildVersion. -->
+    <javaVersion>11</javaVersion>
+
     <bouncycastle.version>1.85</bouncycastle.version>
     <junit.version>5.13.4</junit.version>
     <jbig2.version>3.0.5</jbig2.version>
@@ -115,17 +119,15 @@
           <artifactId>maven-compiler-plugin</artifactId>
           <configuration>
               <showDeprecation>true</showDeprecation>
-              <target>1.8</target>
-              <source>1.8</source>
               <encoding>UTF-8</encoding>
           </configuration>
       </plugin>
       <plugin>
           <artifactId>maven-javadoc-plugin</artifactId>
           <configuration>
-              <source>1.8</source>
+              <source>11</source>
               <links>
-                  <link>https://docs.oracle.com/javase/8/docs/api/</link>
+                  <link>https://docs.oracle.com/en/java/javase/11/docs/api/</link>
               </links>
               <encoding>UTF-8</encoding>
               <notimestamp>true</notimestamp>
@@ -152,31 +154,6 @@
             </archive>
           </configuration>
       </plugin>
-      <plugin>
-          <groupId>org.codehaus.mojo</groupId>
-          <artifactId>animal-sniffer-maven-plugin</artifactId>
-          <version>1.27</version>
-          <executions>
-              <execution>
-                <id>check-java-version</id>
-                <phase>test</phase>
-                <goals>
-                  <goal>check</goal>
-                </goals>
-                <configuration>
-                      <skip>${skipTests}</skip>
-                  <signature>
-                    <groupId>org.codehaus.mojo.signature</groupId>
-                    <artifactId>java18</artifactId>
-                    <version>1.0</version>
-                  </signature>
-                  <ignores>
-                      <ignore>java.lang.invoke.MethodHandle</ignore>
-                  </ignores>
-                </configuration>
-              </execution>
-          </executions>
-          </plugin>
       <plugin>
           <groupId>com.googlecode.maven-download-plugin</groupId>
           <artifactId>download-maven-plugin</artifactId>
@@ -233,42 +210,6 @@
         <id>default</id>
         <activation>
             <activeByDefault>true</activeByDefault>
-        </activation>
-    </profile>
-    <!-- call mvn with -Pjdk9 or call with -Daddmod="...." -->
-    <profile>
-        <id>jdk9</id>
-        <!--
-        allows automatic activation when jdk9 or jdk10 are used
-        https://maven.apache.org/guides/introduction/introduction-to-profiles.html
-        https://maven.apache.org/enforcer/enforcer-rules/versionRanges.html
-        -->
-        <activation>
-            <jdk>[9,10]</jdk>
-        </activation>
-    </profile>
-    <!-- need to specify release version so that if PDFBox is built with
-    &gt; Java 8, it can still be run with e.g. Java 6; PDFBOX-4715 -->
-    <profile>
-        <id>jdkGte9</id>
-        <activation>
-            <jdk>[1.9,)</jdk>
-        </activation>
-        <build>
-            <plugins>
-                <plugin>
-                    <artifactId>maven-compiler-plugin</artifactId>
-                    <configuration>
-                        <release>8</release>
-                    </configuration>
-                </plugin>
-            </plugins>
-        </build>
-    </profile>
-    <profile>
-        <id>jdk11</id>
-        <activation>
-            <jdk>[11,)</jdk>
         </activation>
     </profile>
     <profile>

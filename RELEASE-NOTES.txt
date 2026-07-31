@@ -8,6 +8,9 @@ The Apache PDFBox library is an open source Java tool for working with PDF docum
 This is an incremental bugfix release based on the earlier 3.0.7 release. It contains
 a couple of fixes and small improvements.
 
+BREAKING CHANGE (for the 3.0.9 line and later): The minimum required Java version is
+now Java 11. Java 8 is no longer supported for building or running PDFBox 3.0.x.
+
 A migration guide is available at https://pdfbox.apache.org/3.0/migration.html. It is
 still a work in progress and we are happy to include any valuable feedback from our 
 community. 

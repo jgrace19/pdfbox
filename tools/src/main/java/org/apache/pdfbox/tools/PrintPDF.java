@@ -22,7 +22,6 @@ import java.awt.print.PrinterJob;
 import java.io.File;
 import java.io.IOException;
 import java.io.PrintStream;
-import java.lang.reflect.Constructor;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -30,7 +29,6 @@ import java.util.concurrent.Callable;
 import javax.print.DocFlavor;
 
 import javax.print.PrintService;
-import javax.print.attribute.Attribute;
 import javax.print.attribute.HashPrintRequestAttributeSet;
 import javax.print.attribute.PrintRequestAttributeSet;
 import javax.print.attribute.standard.Media;
@@ -202,7 +200,7 @@ public final class PrintPDF implements Callable<Integer>
                 {
                     if (tray.equals(mediaTray.toString()))
                     {
-                        pras.add(toPossibleAlternateMedia(mediaTray));
+                        pras.add(mediaTray);
                         found = true;
                         break;
                     }                            
@@ -322,39 +320,6 @@ public final class PrintPDF implements Callable<Integer>
             pras.add(duplex.toSides());
         }
         return pras;
-    }
-
-    /**
-     * Wraps the MediaTray object into a sun.print.SunAlternateMedia class if it exists. This allows to
-     * select both tray and paper size when printing.
-     *
-     * @param mediaTray a MediaTray object.
-     * @return a wrapped MediaTray object or the original MediaTray object.
-     */
-    private Attribute toPossibleAlternateMedia(MediaTray mediaTray)
-    {
-        if (mediaSize == null)
-        {
-            // lets use this only if REALLY needed
-            return mediaTray;
-        }
-        String version = System.getProperty("java.specification.version");
-        if (!"1.8".equals(version))
-        {
-            // only for 1.8; jdk11 will display a nasty warning
-            return mediaTray;
-        }
-        try
-        {
-            // https://kbdeveloper.qoppa.com/selecting-both-tray-and-paper-size-when-printing-in-java/
-            Class<?> clazz = Class.forName("sun.print.SunAlternateMedia");
-            Constructor<?> ctor = clazz.getDeclaredConstructor(Media.class);
-            return (Attribute) ctor.newInstance(mediaTray);
-        }
-        catch (ReflectiveOperationException | IllegalArgumentException ex)
-        {
-            return mediaTray;
-        }
     }
 
     @Command(name = "listPrinters", description = "list available printers", helpCommand = true)
