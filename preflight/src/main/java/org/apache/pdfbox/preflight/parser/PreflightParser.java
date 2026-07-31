@@ -779,7 +779,7 @@ public class PreflightParser extends PDFParser
             // we have case with a second 'endstream' before endobj
             if (!endObjectKey.startsWith("endobj") && endObjectKey.startsWith("endstream"))
             {
-                endObjectKey = endObjectKey.substring(9).trim();
+                endObjectKey = endObjectKey.substring(9).strip();
                 if (endObjectKey.length() == 0)
                 {
                     // no other characters in extra endstream line

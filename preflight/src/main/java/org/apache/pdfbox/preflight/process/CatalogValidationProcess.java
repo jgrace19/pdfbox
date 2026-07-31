@@ -24,7 +24,6 @@ package org.apache.pdfbox.preflight.process;
 import java.awt.color.ICC_Profile;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -66,7 +65,7 @@ import org.apache.pdfbox.preflight.utils.ContextHelper;
 public class CatalogValidationProcess extends AbstractProcess
 {
 
-    private static final List<String> listICC = Arrays.asList(//
+    private static final List<String> listICC = List.of(//
             "FOGRA43", "CGATS TR 006", "CGATS TR006", "FOGRA39", "JC200103", "FOGRA27", "EUROSB104",
             "FOGRA45", "FOGRA46", "FOGRA41", "CGATS TR 001", "CGATS TR001", "CGATS TR 003",
             "CGATS TR003", "CGATS TR 005", "CGATS TR005", "FOGRA28", "JCW2003", "EUROSB204",

@@ -84,7 +84,7 @@ public class ExtractTextSimple
                     System.out.print("-");
                 }
                 System.out.println();
-                System.out.println(text.trim());
+                System.out.println(text.strip());
                 System.out.println();
 
                 // If the extracted text is empty or gibberish, please try extracting text

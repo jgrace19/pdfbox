@@ -35,7 +35,6 @@ import static org.apache.pdfbox.preflight.PreflightConstants.MAX_POSITIVE_FLOAT;
 import static org.apache.pdfbox.preflight.PreflightConstants.MAX_STRING_LENGTH;
 
 import java.io.IOException;
-import java.util.Arrays;
 import java.util.List;
 
 import org.apache.pdfbox.cos.COSArray;
@@ -58,7 +57,7 @@ public class StubOperator extends OperatorProcessor
 {
     private final String name;
 
-    private static final List<String> CHECK_NO_OPERANDS = Arrays.asList( //
+    private static final List<String> CHECK_NO_OPERANDS = List.of( //
             OperatorName.STROKE_PATH, OperatorName.FILL_NON_ZERO, OperatorName.LEGACY_FILL_NON_ZERO,
             OperatorName.FILL_EVEN_ODD, OperatorName.FILL_NON_ZERO_AND_STROKE,
             OperatorName.FILL_EVEN_ODD_AND_STROKE, OperatorName.CLOSE_FILL_NON_ZERO_AND_STROKE,
@@ -66,29 +65,29 @@ public class StubOperator extends OperatorProcessor
             OperatorName.END_MARKED_CONTENT, OperatorName.CLOSE_PATH, OperatorName.CLIP_NON_ZERO,
             OperatorName.CLIP_EVEN_ODD, OperatorName.ENDPATH);
 
-    private static final List<String> CHECK_STRING_OPERANDS = Arrays.asList( //
+    private static final List<String> CHECK_STRING_OPERANDS = List.of( //
             OperatorName.BEGIN_MARKED_CONTENT, OperatorName.SET_GRAPHICS_STATE_PARAMS,
             OperatorName.SET_RENDERINGINTENT, OperatorName.SHADING_FILL, OperatorName.SHOW_TEXT,
             OperatorName.SHOW_TEXT_LINE, OperatorName.MARKED_CONTENT_POINT);
 
-    private static final List<String> CHECK_TAG_AND_PROPERTY_OPERANDS = Arrays.asList( //
+    private static final List<String> CHECK_TAG_AND_PROPERTY_OPERANDS = List.of( //
             OperatorName.BEGIN_MARKED_CONTENT_SEQ, OperatorName.MARKED_CONTENT_POINT_WITH_PROPS);
 
-    private static final List<String> CHECK_NUMBER_OPERANDS_6 = Arrays.asList( //
+    private static final List<String> CHECK_NUMBER_OPERANDS_6 = List.of( //
             OperatorName.CURVE_TO, OperatorName.TYPE3_D1);
 
-    private static final List<String> CHECK_NUMBER_OPERANDS_4 = Arrays.asList( //
+    private static final List<String> CHECK_NUMBER_OPERANDS_4 = List.of( //
             OperatorName.CURVE_TO_REPLICATE_FINAL_POINT,
             OperatorName.CURVE_TO_REPLICATE_INITIAL_POINT, OperatorName.APPEND_RECT);
 
-    private static final List<String> CHECK_NUMBER_OPERANDS_2 = Arrays.asList( //
+    private static final List<String> CHECK_NUMBER_OPERANDS_2 = List.of( //
             OperatorName.MOVE_TO, OperatorName.LINE_TO, OperatorName.TYPE3_D0);
 
-    private static final List<String> CHECK_NUMBER_OPERANDS = Arrays.asList( //
+    private static final List<String> CHECK_NUMBER_OPERANDS = List.of( //
             OperatorName.NON_STROKING_GRAY, OperatorName.STROKING_COLOR_GRAY,
             OperatorName.SET_FLATNESS, OperatorName.SET_LINE_MITERLIMIT);
 
-    private static final List<String> CHECK_ARRAY_OPERANDS = Arrays.asList( //
+    private static final List<String> CHECK_ARRAY_OPERANDS = List.of( //
             OperatorName.SHOW_TEXT_ADJUSTED);
 
     public StubOperator(PDFStreamEngine context, String name)
