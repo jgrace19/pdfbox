@@ -22,7 +22,6 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.io.PrintStream;
-import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.stream.Collectors;
@@ -124,7 +123,7 @@ public final class PDFToImage implements Callable<Integer>
             outputPrefix = FilenameUtils.removeExtension(infile.getAbsolutePath());
         }
 
-        List<String> writerFormatNames = Arrays.asList(ImageIO.getWriterFormatNames());
+        var writerFormatNames = List.of(ImageIO.getWriterFormatNames());
         if (!writerFormatNames.contains(imageFormat))
         {
             String wfn = writerFormatNames.stream().collect(Collectors.joining(", "));

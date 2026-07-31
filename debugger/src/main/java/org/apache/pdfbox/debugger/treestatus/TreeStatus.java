@@ -157,10 +157,10 @@ public final class TreeStatus
         List<String> nodes = new ArrayList<>();
         for (String node : path.split("/"))
         {
-            node = node.trim();
+            node = node.strip();
             if (node.startsWith("["))
             {
-                node = node.replace("]", "").replace("[", "").trim();
+                node = node.replace("]", "").replace("[", "").strip();
             }
             if (node.isEmpty())
             {

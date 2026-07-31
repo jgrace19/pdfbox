@@ -17,7 +17,6 @@
 
 package org.apache.pdfbox.debugger.ui;
 
-import java.util.Arrays;
 import java.util.List;
 
 import javax.swing.ButtonGroup;
@@ -35,7 +34,7 @@ public final class TreeViewMenu extends MenuBase
     public static final String VIEW_STRUCTURE = "Internal structure";
     public static final String VIEW_CROSS_REF_TABLE = "Cross reference table";
 
-    private static final List<String> validTreeModes = Arrays.asList(VIEW_PAGES, VIEW_STRUCTURE,
+    private static final List<String> validTreeModes = List.of(VIEW_PAGES, VIEW_STRUCTURE,
             VIEW_CROSS_REF_TABLE);
 
     private static TreeViewMenu instance;

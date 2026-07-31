@@ -22,7 +22,6 @@ import java.awt.Point;
 import java.awt.Toolkit;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
-import java.util.Arrays;
 import java.util.List;
 
 import javax.swing.BorderFactory;
@@ -54,7 +53,7 @@ import javax.swing.WindowConstants;
 @SuppressWarnings({"serial","squid:MaximumInheritanceDepth"})
 public class ErrorDialog extends JDialog
 {
-    private static final List<String> FILTERS = Arrays.asList(
+    private static final List<String> FILTERS = List.of(
             "java.awt.",
             "javax.swing.",
             "sun.reflect.",

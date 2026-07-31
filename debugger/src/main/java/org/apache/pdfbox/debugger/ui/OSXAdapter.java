@@ -88,26 +88,21 @@ public class OSXAdapter implements InvocationHandler
     {
         try
         {
-            Desktop desktopObject = Desktop.getDesktop();
+            var desktopObject = Desktop.getDesktop();
             Class<?> filesHandlerClass = Class.forName("java.awt.desktop.QuitHandler");
             final Method setQuitHandlerMethod = desktopObject.getClass().getMethod("setQuitHandler", filesHandlerClass);
             Object osxAdapterProxy = Proxy.newProxyInstance(OSXAdapter.class.getClassLoader(),
                     new Class[]
                     {
                         filesHandlerClass
-                    }, new InvocationHandler()
+                    }, (proxy, method, args) ->
             {
-                @Override
-                public Object invoke(Object proxy, Method method, Object[] args)
-                        throws Throwable
+                if ("handleQuitRequestWith".equals(method.getName()))
                 {
-                    if ("handleQuitRequestWith".equals(method.getName()))
-                    {
-                        // We just call our own quit handler
-                        quitHandler.invoke(target);
-                    }
-                    return null;
+                    // We just call our own quit handler
+                    quitHandler.invoke(target);
                 }
+                return null;
             });
             setQuitHandlerMethod.invoke(desktopObject, osxAdapterProxy);
         }
@@ -124,7 +119,7 @@ public class OSXAdapter implements InvocationHandler
     {
         try
         {
-            Desktop desktopObject = Desktop.getDesktop();
+            var desktopObject = Desktop.getDesktop();
             Class<?> filesHandlerClass = Class.forName("java.awt.desktop.OpenFilesHandler");
             Method setOpenFileHandlerMethod = desktopObject.getClass().getMethod("setOpenFileHandler", filesHandlerClass);
             Object osxAdapterProxy = Proxy.newProxyInstance(OSXAdapter.class.getClassLoader(),
@@ -145,7 +140,7 @@ public class OSXAdapter implements InvocationHandler
                             Method getFilesMethod = openFilesEvent.getClass().getDeclaredMethod("getFiles",
                                     (Class[]) null);
                             @SuppressWarnings("unchecked")
-                            List<File> files = (List<File>) getFilesMethod.invoke(openFilesEvent,
+                            var files = (List<File>) getFilesMethod.invoke(openFilesEvent,
                                     (Object[]) null);
                             this.targetMethod.invoke(this.targetObject, files.get(0).getAbsolutePath());
                         }

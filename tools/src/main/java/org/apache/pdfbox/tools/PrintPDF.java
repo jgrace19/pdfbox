@@ -23,7 +23,6 @@ import java.io.File;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.Callable;
 import javax.print.DocFlavor;
@@ -260,9 +259,9 @@ public final class PrintPDF implements Callable<Integer>
                 Media.class, DocFlavor.SERVICE_FORMATTED.PAGEABLE, null);
         if (medias == null)
         {
-            return Collections.emptyList();
+            return List.of();
         }
-        List<MediaTray> trayList = new ArrayList<>();
+        var trayList = new ArrayList<MediaTray>();
         for (Media media : medias)
         {
             if (media instanceof MediaTray)
@@ -279,9 +278,9 @@ public final class PrintPDF implements Callable<Integer>
                 Media.class, DocFlavor.SERVICE_FORMATTED.PAGEABLE, null);
         if (medias == null)
         {
-            return Collections.emptyList();
+            return List.of();
         }
-        List<MediaSizeName> sizeList = new ArrayList<>();
+        var sizeList = new ArrayList<MediaSizeName>();
         for (Media media : medias)
         {
             if (media instanceof MediaSizeName)
