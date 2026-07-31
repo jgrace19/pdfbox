@@ -5,7 +5,7 @@ Apache XmpBox <http://pdfbox.apache.org/>
 The Apache XmpBox library is an open source Java tool that implements 
 Adobe's XMP(TM) specification.
 
-You need Java 6 (or higher) and Maven 2 <http://maven.apache.org/> to
+You need Java 11 (or higher) and Maven 3 <http://maven.apache.org/> to
 build XmpBox. The recommended build command is:
 
     mvn clean install
