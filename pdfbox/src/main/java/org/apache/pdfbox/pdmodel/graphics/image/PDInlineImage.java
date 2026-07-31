@@ -24,7 +24,6 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.Collections;
 import java.util.List;
 import org.apache.pdfbox.cos.COSArray;
 import org.apache.pdfbox.cos.COSBase;
@@ -249,13 +248,13 @@ public final class PDInlineImage implements PDImage
         if (filters instanceof COSName)
         {
             COSName name = (COSName) filters;
-            return Collections.singletonList(name.getName());
+            return List.of(name.getName());
         }
         else if (filters instanceof COSArray)
         {
             return ((COSArray) filters).toCOSNameStringList();
         }
-        return Collections.emptyList();
+        return List.of();
     }
 
     /**

@@ -165,7 +165,7 @@ public class PDPage implements COSObjectable, PDContentStream
         COSDictionary resourcesDictionary = pageResources.getCOSDictionary(kind);
         if (resourcesDictionary == null)
         {
-            return Collections.emptyList();
+            return List.of();
         }
         return resourcesDictionary.getValues().stream() //
                 .filter(COSObject.class::isInstance) //
@@ -195,7 +195,7 @@ public class PDPage implements COSObjectable, PDContentStream
         COSBase base = page.getDictionaryObject(COSName.CONTENTS);
         if (base instanceof COSStream)
         {
-            return Collections.singletonList(new PDStream((COSStream) base)).iterator();
+            return List.of(new PDStream((COSStream) base)).iterator();
         }
         else if (base instanceof COSArray)
         {

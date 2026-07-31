@@ -20,7 +20,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
@@ -206,7 +205,7 @@ public class PDStream implements COSObjectable
     {
         if (stopFilters == null)
         {
-            stopFilters = Collections.emptyList();
+            stopFilters = List.of();
         }
         InputStream is = stream.createRawInputStream();
         List<Filter> someFilters = new ArrayList<>();
@@ -249,13 +248,13 @@ public class PDStream implements COSObjectable
         COSBase filters = stream.getFilters();
         if (filters instanceof COSName)
         {
-            return Collections.singletonList((COSName) filters);
+            return List.of((COSName) filters);
         } 
         else if (filters instanceof COSArray)
         {
             return (List<COSName>)((COSArray) filters).toList();
         }
-        return Collections.emptyList();
+        return List.of();
     }
 
     /**
@@ -370,13 +369,13 @@ public class PDStream implements COSObjectable
         if (filters instanceof COSName)
         {
             COSName name = (COSName) filters;
-            return Collections.singletonList(name.getName());
+            return List.of(name.getName());
         }
         else if (filters instanceof COSArray)
         {
             return ((COSArray) filters).toCOSNameStringList();
         }
-        return Collections.emptyList();
+        return List.of();
     }
 
     /**

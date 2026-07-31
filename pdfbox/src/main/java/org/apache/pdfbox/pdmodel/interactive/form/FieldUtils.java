@@ -17,7 +17,6 @@
 package org.apache.pdfbox.pdmodel.interactive.form;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
@@ -163,6 +162,6 @@ public final class FieldUtils
             }
             return entryList;
         }
-        return Collections.emptyList();
+        return List.of();
     }
 }

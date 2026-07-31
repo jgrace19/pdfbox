@@ -35,7 +35,7 @@ class TestSort
     {
         List<T> list = Arrays.asList(input);
         IterativeMergeSort.sort(list, Comparable::compareTo);
-        assertTrue(Arrays.equals(list.toArray(new Object[input.length]), expected));
+        assertTrue(Arrays.equals(list.toArray(Object[]::new), expected));
     }
 
     /**

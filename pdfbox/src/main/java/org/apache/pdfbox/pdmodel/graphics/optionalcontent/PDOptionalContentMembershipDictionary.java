@@ -17,7 +17,6 @@
 package org.apache.pdfbox.pdmodel.graphics.optionalcontent;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import org.apache.pdfbox.cos.COSArray;
 import org.apache.pdfbox.cos.COSBase;
@@ -64,7 +63,7 @@ public class PDOptionalContentMembershipDictionary extends PDPropertyList
         COSBase base = dict.getDictionaryObject(COSName.OCGS);
         if (base instanceof COSDictionary)
         {
-            return Collections.singletonList(PDPropertyList.create((COSDictionary) base));
+            return List.of(PDPropertyList.create((COSDictionary) base));
         }
 
         if (base instanceof COSArray)
@@ -82,7 +81,7 @@ public class PDOptionalContentMembershipDictionary extends PDPropertyList
             return list;
         }
 
-        return Collections.emptyList();
+        return List.of();
     }
 
     /**

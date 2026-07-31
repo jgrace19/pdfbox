@@ -24,7 +24,6 @@ import java.awt.image.BufferedImage;
 import java.awt.image.DataBufferInt;
 import java.io.File;
 import java.io.IOException;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -121,7 +120,7 @@ class OverlayTest
             overlay.setDefaultOverlayFile(IN_DIR + "/PDFBOX-6049-Overlay.pdf");
             overlay.setOverlayPosition(Overlay.Position.FOREGROUND);
             overlay.setAdjustRotation(true);
-            try (PDDocument resultDoc = overlay.overlay(Collections.emptyMap()))
+            try (PDDocument resultDoc = overlay.overlay(Map.of()))
             {
                 resultDoc.save(OUT_DIR + "/PDFBOX-6049-Result.pdf");
             }

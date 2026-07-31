@@ -384,7 +384,7 @@ final class FileSystemFontProvider extends FontProvider
     private void scanFonts(List<File> files)
     {
         // to force a specific font for debug, add code like this here:
-        // files = Collections.singletonList(new File("font filename"))
+        // files = List.of(new File("font filename"))
 
         for (File file : files)
         {

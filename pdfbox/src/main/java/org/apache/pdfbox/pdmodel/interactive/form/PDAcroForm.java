@@ -22,7 +22,6 @@ import java.awt.geom.Rectangle2D;
 import java.io.IOException;
 import java.lang.ref.SoftReference;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -410,7 +409,7 @@ public final class PDAcroForm implements COSObjectable
         COSArray cosFields = dictionary.getCOSArray(COSName.FIELDS);
         if (cosFields == null)
         {
-            return Collections.emptyList();
+            return List.of();
         }
         List<PDField> pdFields = new ArrayList<>();
         for (int i = 0; i < cosFields.size(); i++)
@@ -725,7 +724,7 @@ public final class PDAcroForm implements COSObjectable
         COSArray co = dictionary.getCOSArray(COSName.CO);
         if (co == null)
         {
-            return Collections.emptyList();
+            return List.of();
         }
 
         Iterable<PDField> fields = isCachingFields() ? fieldCache.values() : getFieldTree();

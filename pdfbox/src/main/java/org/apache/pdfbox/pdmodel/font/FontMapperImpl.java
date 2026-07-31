@@ -20,7 +20,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -222,7 +221,7 @@ final class FontMapperImpl implements FontMapper
     {
         return substitutes.getOrDefault(
                 postScriptName.replace(" ", "").toLowerCase(Locale.ENGLISH), 
-                Collections.emptyList());
+                List.of());
     }
 
     /**

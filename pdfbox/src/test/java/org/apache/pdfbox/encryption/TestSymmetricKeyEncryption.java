@@ -22,6 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import java.nio.file.Path;
 
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -30,7 +31,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.List;
@@ -219,7 +219,7 @@ class TestSymmetricKeyEncryption
     void testPDFBox4308() throws IOException
     {
         String filename = "PDFBOX-4308.pdf";
-        byte[] inputFileAsByteArray = Files.readAllBytes(Paths.get("target/pdfs/" + filename));
+        byte[] inputFileAsByteArray = Files.readAllBytes(Path.of("target/pdfs/" + filename));
         int sizePriorToEncryption = inputFileAsByteArray.length;
 
         testSymmEncrForKeySize(filename, 40, false, sizePriorToEncryption, inputFileAsByteArray,

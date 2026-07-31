@@ -169,13 +169,6 @@ class JPEGFactoryTest
     @Test
     void testCreateFromImageINT_ARGB() throws IOException
     {
-        // workaround Open JDK bug
-        // https://bugs.java.com/bugdatabase/JDK-7044758
-        if (System.getProperty("java.runtime.name").equals("OpenJDK Runtime Environment") &&
-            System.getProperty("java.specification.version").equals("1.8"))
-        {
-            return;
-        }
         try (InputStream is = JPEGFactoryTest.class.getResourceAsStream("jpeg.jpg"))
         {
             PDDocument document = new PDDocument();
@@ -214,15 +207,6 @@ class JPEGFactoryTest
     @Test
     void testCreateFromImage4BYTE_ABGR() throws IOException
     {
-        // workaround Open JDK bug
-        // http://bugs.java.com/bugdatabase/view_bug.do?bug_id=7044758
-        if (System.getProperty("java.runtime.name").equals("OpenJDK Runtime Environment")
-                && (System.getProperty("java.specification.version").equals("1.6")
-                || System.getProperty("java.specification.version").equals("1.7")
-                || System.getProperty("java.specification.version").equals("1.8")))
-        {
-            return;
-        }
         try (InputStream is = JPEGFactoryTest.class.getResourceAsStream("jpeg.jpg"))
         {
             PDDocument document = new PDDocument();
@@ -262,15 +246,6 @@ class JPEGFactoryTest
     @Test
     void testCreateFromImageUSHORT_555_RGB() throws IOException
     {
-        // workaround Open JDK bug
-        // http://bugs.java.com/bugdatabase/view_bug.do?bug_id=7044758
-        if (System.getProperty("java.runtime.name").equals("OpenJDK Runtime Environment")
-                && (System.getProperty("java.specification.version").equals("1.6")
-                || System.getProperty("java.specification.version").equals("1.7")
-                || System.getProperty("java.specification.version").equals("1.8")))
-        {
-            return;
-        }
         try (InputStream is = JPEGFactoryTest.class.getResourceAsStream("jpeg.jpg"))
         {
             PDDocument document = new PDDocument();

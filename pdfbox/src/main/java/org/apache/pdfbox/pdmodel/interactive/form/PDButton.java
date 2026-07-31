@@ -23,7 +23,6 @@ import org.apache.pdfbox.cos.COSName;
 import org.apache.pdfbox.cos.COSString;
 
 import java.io.IOException;
-import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -256,15 +255,15 @@ public abstract class PDButton extends PDTerminalField
             String stringValue = ((COSString) value).getString();
             if (stringValue.isEmpty())
             {
-                return Collections.emptyList();
+                return List.of();
             }
-            return Collections.singletonList(stringValue);
+            return List.of(stringValue);
         }
         else if (value instanceof COSArray)
         {
             return ((COSArray) value).toCOSStringStringList();
         }
-        return Collections.emptyList();
+        return List.of();
     }
     
     /**

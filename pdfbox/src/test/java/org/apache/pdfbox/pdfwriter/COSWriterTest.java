@@ -19,6 +19,7 @@ package org.apache.pdfbox.pdfwriter;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import java.nio.file.Path;
 
 import java.io.BufferedOutputStream;
 import java.io.ByteArrayOutputStream;
@@ -28,7 +29,6 @@ import java.io.InputStream;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
-import java.nio.file.Paths;
 
 import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.cos.COSDocument;
@@ -81,7 +81,7 @@ class COSWriterTest
     @Test
     void testPDFBox5485() throws Exception
     {
-        File pdfFile = Paths.get("src", "test", "resources", "input", "PDFBOX-3110-poems-beads.pdf")
+        File pdfFile = Path.of("src", "test", "resources", "input", "PDFBOX-3110-poems-beads.pdf")
                 .toFile();
         try (PDDocument pdfDocument = Loader.loadPDF(pdfFile))
         {
