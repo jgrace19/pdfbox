@@ -157,19 +157,32 @@ out environment gotchas.
 
 ### Network / egress
 
-- Egress is restricted to **Maven Central only** (`repo.maven.apache.org`).
-  Apache mirror hosts (`dlcdn.apache.org`, `archive.apache.org`,
-  `downloads.apache.org`) are blocked. Fetch tooling (including Maven itself)
-  from Maven Central coordinates rather than the mirrors.
-- The `pdfbox` module's test phase (`generate-test-resources`) downloads many
-  external sample PDFs/fonts from `issues.apache.org` and `moji.or.jp`, which
-  are **not reachable** here. As a result, a full `mvn install` / `mvn test`
-  that includes the `pdfbox` module will fail at the download step. Workarounds:
-  - Build without tests: `mvn clean install -DskipTests` (this also skips the
+- Egress is restricted by an allow list. Reachable hosts relevant to the build
+  include Maven Central (`repo.maven.apache.org`), `issues.apache.org` (most
+  test-resource downloads), and `github.com`. Apache **mirror** hosts
+  (`dlcdn.apache.org`, `archive.apache.org`, `downloads.apache.org`) are
+  blocked, so fetch tooling such as Maven itself from Maven Central coordinates
+  rather than the mirrors.
+- The test phase (`generate-test-resources`) of `fontbox` and `pdfbox`
+  downloads external sample PDFs/fonts. Most come from `issues.apache.org`
+  (reachable), but a few come from hosts that are currently **blocked**:
+  - `moji.or.jp` — IPA font zips, used by both `fontbox` and `pdfbox`.
+  - `mirror.math.princeton.edu` — `OpenSans-Regular.pfb`, used by `fontbox`.
+
+  Because of these two hosts, a full `mvn install` / `mvn test` over the default
+  reactor fails at the download step. To run the complete test build, both
+  `moji.or.jp` and `mirror.math.princeton.edu` must be added to the egress
+  allow list. Workarounds when they are not:
+  - Build without tests: `mvn clean install -DskipTests` (also skips the
     external downloads, checkstyle, and jacoco, since they are gated on
     `skipTests`).
-  - Run tests only for self-contained modules, e.g. `mvn -pl io,xmpbox test`
-    (these pass fully offline and also run checkstyle).
+  - Run tests only for modules that don't need the blocked hosts, e.g.
+    `mvn -pl io,xmpbox test` (fully offline; also runs checkstyle). `examples`
+    test resources come only from `issues.apache.org` and are reachable.
+- The `benchmark` module is **not** part of the default reactor (not listed in
+  the root `pom.xml`), so its extra download hosts
+  (`crossasia-books.ub.uni-heidelberg.de`, `www.eci.org`, `www.adobe.com`) do
+  not affect a normal `mvn clean install`.
 
 ### Running the application
 
