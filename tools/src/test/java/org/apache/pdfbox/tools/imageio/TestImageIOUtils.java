@@ -35,7 +35,7 @@ import java.io.IOException;
 import java.io.OutputStream;
 
 import java.nio.file.Files;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 
 import java.util.HashSet;
 import java.util.Iterator;
@@ -299,7 +299,7 @@ class TestImageIOUtils
         String inDir = "src/test/resources/input/ImageIOUtil";
         String outDir = "target/test-output/ImageIOUtil/";
 
-        Files.createDirectories(Paths.get(outDir));
+        Files.createDirectories(Path.of(outDir));
 
         File[] testFiles = new File(inDir).listFiles(
                 (dir, name) -> (name.endsWith(".pdf") || name.endsWith(".ai")));

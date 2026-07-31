@@ -23,7 +23,7 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 
 import java.util.Arrays;
 
@@ -284,7 +284,7 @@ class JPEGFactoryTest
     @Test
     void testPDFBox5137() throws IOException
     {
-        byte[] ba = Files.readAllBytes(Paths.get("target/imgs", "PDFBOX-5196-lotus.jpg"));
+        byte[] ba = Files.readAllBytes(Path.of("target/imgs", "PDFBOX-5196-lotus.jpg"));
 
         PDDocument document = new PDDocument();
 

@@ -54,6 +54,8 @@
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+    <!-- Override apache parent default (8); effective compile floor is Java 11. -->
+    <maven.compiler.release>11</maven.compiler.release>
 
     <bouncycastle.version>1.85</bouncycastle.version>
     <junit.version>5.13.4</junit.version>
