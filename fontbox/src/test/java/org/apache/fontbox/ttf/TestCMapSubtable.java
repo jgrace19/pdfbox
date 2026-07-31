@@ -18,7 +18,6 @@ package org.apache.fontbox.ttf;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.Arrays;
 import java.util.List;
 
 import org.apache.pdfbox.io.RandomAccessReadBufferedFile;
@@ -37,7 +36,7 @@ class TestCMapSubtable
     @Test
     void testPDFBox5328() throws IOException
     {
-        List<Integer> expectedCharCodes = Arrays.asList(19981, 63847);
+        List<Integer> expectedCharCodes = List.of(19981, 63847);
         int gid = 8712;
         File fontFile = new File("target/fonts", "NotoSansSC-Regular.otf");
         OTFParser otfParser = new OTFParser(false);

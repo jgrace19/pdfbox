@@ -17,8 +17,6 @@
 package org.apache.fontbox.cff;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
 import org.apache.fontbox.cff.CharStringCommand.Type1KeyWord;
@@ -130,7 +128,7 @@ public class Type2CharString extends Type1CharString
         if (type2KeyWord == null)
         {
             addCommand(numbers, command);
-            return Collections.emptyList();
+            return List.of();
         }
         switch (type2KeyWord)
         {
@@ -186,28 +184,28 @@ public class Type2CharString extends Type1CharString
         case HFLEX:
             if (numbers.size() >= 7)
             {
-                List<Number> first = Arrays.asList(numbers.get(0), 0, numbers.get(1), numbers.get(2),
+                var first = List.of(numbers.get(0), 0, numbers.get(1), numbers.get(2),
                         numbers.get(3), 0);
-                List<Number> second = Arrays.asList(numbers.get(4), 0, numbers.get(5),
+                var second = List.of(numbers.get(4), 0, numbers.get(5),
                         -(numbers.get(2).floatValue()), numbers.get(6), 0);
-                addCommandList(Arrays.asList(first, second), CharStringCommand.COMMAND_RRCURVETO);
+                addCommandList(List.of(first, second), CharStringCommand.COMMAND_RRCURVETO);
             }
             break;
         case FLEX:
         {
-            List<Number> first = numbers.subList(0, 6);
-            List<Number> second = numbers.subList(6, 12);
-            addCommandList(Arrays.asList(first, second), CharStringCommand.COMMAND_RRCURVETO);
+            var first = numbers.subList(0, 6);
+            var second = numbers.subList(6, 12);
+            addCommandList(List.of(first, second), CharStringCommand.COMMAND_RRCURVETO);
             break;
         }
         case HFLEX1:
             if (numbers.size() >= 9)
             {
-                List<Number> first = Arrays.asList(numbers.get(0), numbers.get(1), numbers.get(2),
+                var first = List.of(numbers.get(0), numbers.get(1), numbers.get(2),
                         numbers.get(3), numbers.get(4), 0);
-                List<Number> second = Arrays.asList(numbers.get(5), 0, numbers.get(6), numbers.get(7),
+                var second = List.of(numbers.get(5), 0, numbers.get(6), numbers.get(7),
                         numbers.get(8), 0);
-                addCommandList(Arrays.asList(first, second), CharStringCommand.COMMAND_RRCURVETO);
+                addCommandList(List.of(first, second), CharStringCommand.COMMAND_RRCURVETO);
             }
             break;
         case FLEX1:
@@ -219,16 +217,16 @@ public class Type2CharString extends Type1CharString
                 dx += numbers.get(i * 2).intValue();
                 dy += numbers.get(i * 2 + 1).intValue();
             }
-            List<Number> first = numbers.subList(0, 6);
+            var first = numbers.subList(0, 6);
             boolean dxIsBigger = Math.abs(dx) > Math.abs(dy);
-            List<Number> second = Arrays.asList(
+            var second = List.of(
                     numbers.get(6),
                     numbers.get(7),
                     numbers.get(8),
                     numbers.get(9),
                     (dxIsBigger ? numbers.get(10) : -dx),
                     (dxIsBigger ? -dy : numbers.get(10)));
-            addCommandList(Arrays.asList(first, second),
+            addCommandList(List.of(first, second),
                     CharStringCommand.COMMAND_RRCURVETO);
             break;
         }
@@ -258,7 +256,7 @@ public class Type2CharString extends Type1CharString
             addCommand(numbers, command);
             break;
         }
-        return Collections.emptyList();
+        return List.of();
     }
 
     private List<Number> clearStack(List<Number> numbers, boolean flag)
@@ -267,13 +265,13 @@ public class Type2CharString extends Type1CharString
         {
             if (flag)
             {
-                addCommand(Arrays.asList(0, numbers.get(0).floatValue() + nominalWidthX),
+                addCommand(List.of(0, numbers.get(0).floatValue() + nominalWidthX),
                         CharStringCommand.COMMAND_HSBW);
                 numbers = numbers.subList(1, numbers.size());
             }
             else
             {
-                addCommand(Arrays.asList(0, defWidthX), CharStringCommand.COMMAND_HSBW);
+                addCommand(List.of(0, defWidthX), CharStringCommand.COMMAND_HSBW);
             }
         }
         return numbers;
@@ -303,7 +301,7 @@ public class Type2CharString extends Type1CharString
                 : null;
         if (command != null && command.getType1KeyWord() != Type1KeyWord.CLOSEPATH)
         {
-            addCommand(Collections.emptyList(), CharStringCommand.COMMAND_CLOSEPATH);
+            addCommand(List.of(), CharStringCommand.COMMAND_CLOSEPATH);
         }
     }
 
@@ -325,14 +323,14 @@ public class Type2CharString extends Type1CharString
             boolean last = numbers.size() == 5;
             if (horizontal)
             {
-                addCommand(Arrays.asList(numbers.get(0), 0,
+                addCommand(List.of(numbers.get(0), 0,
                         numbers.get(1), numbers.get(2), last ? numbers.get(4)
                                 : 0, numbers.get(3)),
                         CharStringCommand.COMMAND_RRCURVETO);
             } 
             else
             {
-                addCommand(Arrays.asList(0, numbers.get(0),
+                addCommand(List.of(0, numbers.get(0),
                         numbers.get(1), numbers.get(2), numbers.get(3),
                         last ? numbers.get(4) : 0),
                         CharStringCommand.COMMAND_RRCURVETO);
@@ -350,7 +348,7 @@ public class Type2CharString extends Type1CharString
 
             if (horizontal)
             {
-                addCommand(Arrays.asList(numbers.get(first ? 1 : 0),
+                addCommand(List.of(numbers.get(first ? 1 : 0),
                         first ? numbers.get(0) : 0, numbers
                                 .get(first ? 2 : 1),
                         numbers.get(first ? 3 : 2), numbers.get(first ? 4 : 3),
@@ -358,7 +356,7 @@ public class Type2CharString extends Type1CharString
             } 
             else
             {
-                addCommand(Arrays.asList(first ? numbers.get(0) : 0, numbers.get(first ? 1 : 0), numbers
+                addCommand(List.of(first ? numbers.get(0) : 0, numbers.get(first ? 1 : 0), numbers
                         .get(first ? 2 : 1), numbers.get(first ? 3 : 2),
                         0, numbers.get(first ? 4 : 3)),
                         CharStringCommand.COMMAND_RRCURVETO);

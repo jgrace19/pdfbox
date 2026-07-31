@@ -21,8 +21,6 @@
 
 package org.apache.xmpbox.schema;
 
-import java.util.Arrays;
-import java.util.HashSet;
 import java.util.Set;
 import org.apache.xmpbox.XMPMetadata;
 import org.apache.xmpbox.type.AbstractField;
@@ -45,7 +43,7 @@ import org.apache.xmpbox.type.Types;
 public class PDFAIdentificationSchema extends XMPSchema
 {
     private static final Set<String> VALID_VALUES =
-            new HashSet<>(Arrays.asList("A", "B", "U", "e", "f"));
+            Set.of("A", "B", "U", "e", "f");
 
     @PropertyType(type = Types.Integer, card = Cardinality.Simple)
     public static final String PART = "part";

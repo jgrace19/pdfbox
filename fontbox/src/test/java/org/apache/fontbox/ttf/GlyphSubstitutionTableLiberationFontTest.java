@@ -16,7 +16,6 @@
  */
 package org.apache.fontbox.ttf;
 
-import static java.util.Arrays.asList;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
@@ -51,7 +50,7 @@ class GlyphSubstitutionTableLiberationFontTest
     @BeforeEach
     void setUp() throws IOException
     {
-        OTFParser otfParser = new OTFParser();
+        var otfParser = new OTFParser();
         String fontPath = "src/test/resources/ttf/LiberationSans-Regular.ttf";
         try (RandomAccessRead fontFile = new RandomAccessReadBufferedFile(fontPath))
         {
@@ -99,7 +98,7 @@ class GlyphSubstitutionTableLiberationFontTest
         // given
         GlyphSubstitutionTable gsub = font.getGsub();
         String cyrillicScriptTag = "cyrl";
-        List<String> expectedFeatures = asList("subs", "sups");
+        List<String> expectedFeatures = List.of("subs", "sups");
 
         // when
         GsubData cyrillicGsubData = gsub.getGsubData(cyrillicScriptTag);
@@ -116,7 +115,7 @@ class GlyphSubstitutionTableLiberationFontTest
     {
         // given
         GlyphSubstitutionTable gsub = font.getGsub();
-        List<String> expectedSet = asList("DFLT", "bopo", "copt", "cyrl", "grek", "hebr", "latn");
+        List<String> expectedSet = List.of("DFLT", "bopo", "copt", "cyrl", "grek", "hebr", "latn");
 
         // when
         Set<String> supportedScriptTags = gsub.getSupportedScriptTags();

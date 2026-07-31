@@ -22,7 +22,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 import org.apache.fontbox.ttf.CmapLookup;
@@ -65,7 +64,7 @@ class GsubWorkerForDevanagariTest
     void testApplyTransforms_locl()
     {
         // given
-        List<Integer> glyphsAfterGsub = Arrays.asList(642);
+        List<Integer> glyphsAfterGsub = List.of(642);
 
         // when
         List<Integer> result = gsubWorkerForDevanagari.applyTransforms(getGlyphIds("प्त"));
@@ -78,7 +77,7 @@ class GsubWorkerForDevanagariTest
     void testApplyTransforms_nukt()
     {
         // given
-        List<Integer> glyphsAfterGsub = Arrays.asList(400,396,393);
+        List<Integer> glyphsAfterGsub = List.of(400,396,393);
 
         // when
         List<Integer> result = gsubWorkerForDevanagari.applyTransforms(getGlyphIds("य़ज़क़"));
@@ -91,7 +90,7 @@ class GsubWorkerForDevanagariTest
     void testApplyTransforms_akhn()
     {
         // given
-        List<Integer> glyphsAfterGsub = Arrays.asList(520,521);
+        List<Integer> glyphsAfterGsub = List.of(520,521);
 
         // when
         List<Integer> result = gsubWorkerForDevanagari.applyTransforms(getGlyphIds("क्षज्ञ"));
@@ -104,7 +103,7 @@ class GsubWorkerForDevanagariTest
     void testApplyTransforms_rphf()
     {
         // given
-        List<Integer> glyphsAfterGsub = Arrays.asList(513);
+        List<Integer> glyphsAfterGsub = List.of(513);
 
         // when
         List<Integer> result = gsubWorkerForDevanagari.applyTransforms(getGlyphIds("र्"));
@@ -118,7 +117,7 @@ class GsubWorkerForDevanagariTest
     void testApplyTransforms_rkrf()
     {
         // given
-        List<Integer> glyphsAfterGsub = Arrays.asList(588,597,595,602);
+        List<Integer> glyphsAfterGsub = List.of(588,597,595,602);
 
         // when
         List<Integer> result = gsubWorkerForDevanagari.applyTransforms(getGlyphIds("क्रब्रप्रह्र"));
@@ -131,7 +130,7 @@ class GsubWorkerForDevanagariTest
     void testApplyTransforms_blwf()
     {
         // given
-        List<Integer> glyphsAfterGsub = Arrays.asList(602,336,516);
+        List<Integer> glyphsAfterGsub = List.of(602,336,516);
 
         // when
         List<Integer> result = gsubWorkerForDevanagari.applyTransforms(getGlyphIds("ह्रट्र"));
@@ -144,7 +143,7 @@ class GsubWorkerForDevanagariTest
     void testApplyTransforms_half()
     {
         // given
-        List<Integer> glyphsAfterGsub = Arrays.asList(558,557,546,537);
+        List<Integer> glyphsAfterGsub = List.of(558,557,546,537);
 
         // when
         List<Integer> result = gsubWorkerForDevanagari.applyTransforms(getGlyphIds("ह्स्भ्त्"));
@@ -157,7 +156,7 @@ class GsubWorkerForDevanagariTest
     void testApplyTransforms_vatu()
     {
         // given
-        List<Integer> glyphsAfterGsub = Arrays.asList(517,593,601,665);
+        List<Integer> glyphsAfterGsub = List.of(517,593,601,665);
 
         // when
         List<Integer> result = gsubWorkerForDevanagari.applyTransforms(getGlyphIds("श्रत्रस्रघ्र"));
@@ -171,7 +170,7 @@ class GsubWorkerForDevanagariTest
     void testApplyTransforms_cjct()
     {
         // given
-        List<Integer> glyphsAfterGsub = Arrays.asList(638,688,636,640,639);
+        List<Integer> glyphsAfterGsub = List.of(638,688,636,640,639);
 
         // when
         List<Integer> result = gsubWorkerForDevanagari.applyTransforms(getGlyphIds("द्मद्ध्र्यब्दद्वद्य"));
@@ -184,7 +183,7 @@ class GsubWorkerForDevanagariTest
     void testApplyTransforms_pres()
     {
         // given
-        List<Integer> glyphsAfterGsub = Arrays.asList(603,605,617,652);
+        List<Integer> glyphsAfterGsub = List.of(603,605,617,652);
 
         // when
         List<Integer> result = gsubWorkerForDevanagari.applyTransforms(getGlyphIds("शृक्तज्जह्ण"));
@@ -198,7 +197,7 @@ class GsubWorkerForDevanagariTest
     void testApplyTransforms_abvs()
     {
         // given
-        List<Integer> glyphsAfterGsub = Arrays.asList(353,512,353,675,353,673);
+        List<Integer> glyphsAfterGsub = List.of(353,512,353,675,353,673);
 
         // when
         List<Integer> result = gsubWorkerForDevanagari.applyTransforms(getGlyphIds("र्रैंरौंर्रो"));
@@ -211,7 +210,7 @@ class GsubWorkerForDevanagariTest
     void testApplyTransforms_blws()
     {
         // given
-        List<Integer> glyphsAfterGsub = Arrays.asList(660,663,336,584,336,583);
+        List<Integer> glyphsAfterGsub = List.of(660,663,336,584,336,583);
 
         // when
         List<Integer> result = gsubWorkerForDevanagari.applyTransforms(getGlyphIds("दृहृट्रूट्रु"));
@@ -225,7 +224,7 @@ class GsubWorkerForDevanagariTest
     void testApplyTransforms_psts()
     {
         // given
-        List<Integer> glyphsAfterGsub = Arrays.asList(326,704,326,582,661,662);
+        List<Integer> glyphsAfterGsub = List.of(326,704,326,582,661,662);
 
         // when
         List<Integer> result = gsubWorkerForDevanagari.applyTransforms(getGlyphIds("किंर्कींरुरू"));
@@ -238,7 +237,7 @@ class GsubWorkerForDevanagariTest
     void testApplyTransforms_haln()
     {
         // given
-        List<Integer> glyphsAfterGsub = Arrays.asList(539);
+        List<Integer> glyphsAfterGsub = List.of(539);
 
         // when
         List<Integer> result = gsubWorkerForDevanagari.applyTransforms(getGlyphIds("द्"));
@@ -251,7 +250,7 @@ class GsubWorkerForDevanagariTest
     void testApplyTransforms_calt()
     {
         // given
-        List<Integer> glyphsAfterGsub = Arrays.asList();
+        List<Integer> glyphsAfterGsub = List.of();
 
         // when
         List<Integer> result = gsubWorkerForDevanagari.applyTransforms(getGlyphIds(""));

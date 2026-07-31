@@ -21,7 +21,6 @@ import java.io.File;
 import java.io.IOException;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 import org.apache.fontbox.ttf.CmapLookup;
@@ -55,17 +54,17 @@ class GsubWorkerForLatinTest
             gsubWorkerForLatin = new GsubWorkerFactory().getGsubWorker(cmapLookup, ttf.getGsubData());
         }
 
-        assertEquals(Arrays.asList(286, 299, 286, 272, 415, 448, 286),
+        assertEquals(List.of(286, 299, 286, 272, 415, 448, 286),
                 gsubWorkerForLatin.applyTransforms(getGlyphIds("effective", cmapLookup)));
-        assertEquals(Arrays.asList(258, 427, 410, 437, 282, 286), 
+        assertEquals(List.of(258, 427, 410, 437, 282, 286), 
                 gsubWorkerForLatin.applyTransforms(getGlyphIds("attitude", cmapLookup)));
-        assertEquals(Arrays.asList(258, 312, 367, 349, 258, 410, 286),
+        assertEquals(List.of(258, 312, 367, 349, 258, 410, 286),
                 gsubWorkerForLatin.applyTransforms(getGlyphIds("affiliate", cmapLookup)));
-        assertEquals(Arrays.asList(302, 367, 373),
+        assertEquals(List.of(302, 367, 373),
                 gsubWorkerForLatin.applyTransforms(getGlyphIds("film", cmapLookup)));
-        assertEquals(Arrays.asList(327, 381, 258, 410),
+        assertEquals(List.of(327, 381, 258, 410),
                 gsubWorkerForLatin.applyTransforms(getGlyphIds("float", cmapLookup)));
-        assertEquals(Arrays.asList(393, 367, 258, 414, 381, 396, 373),
+        assertEquals(List.of(393, 367, 258, 414, 381, 396, 373),
                 gsubWorkerForLatin.applyTransforms(getGlyphIds("platform", cmapLookup)));
     }
 
@@ -81,17 +80,17 @@ class GsubWorkerForLatinTest
             gsubWorkerForLatin = new GsubWorkerFactory().getGsubWorker(cmapLookup, ttf.getGsubData());
         }
 
-        assertEquals(Arrays.asList(66, 1590, 645, 70),
+        assertEquals(List.of(66, 1590, 645, 70),
                 gsubWorkerForLatin.applyTransforms(getGlyphIds("affine", cmapLookup)));
-        assertEquals(Arrays.asList(538, 633, 85, 86, 69, 70),
+        assertEquals(List.of(538, 633, 85, 86, 69, 70),
                 gsubWorkerForLatin.applyTransforms(getGlyphIds("attitude", cmapLookup)));
-        assertEquals(Arrays.asList(66, 1590, 525, 74, 683),
+        assertEquals(List.of(66, 1590, 525, 74, 683),
                 gsubWorkerForLatin.applyTransforms(getGlyphIds("affiliate", cmapLookup)));
-        assertEquals(Arrays.asList(542, 1, 1591, 498),
+        assertEquals(List.of(542, 1, 1591, 498),
                 gsubWorkerForLatin.applyTransforms(getGlyphIds("The film", cmapLookup)));
-        assertEquals(Arrays.asList(542, 1, 45, 703, 85),
+        assertEquals(List.of(542, 1, 45, 703, 85),
                 gsubWorkerForLatin.applyTransforms(getGlyphIds("The Last", cmapLookup)));
-        assertEquals(Arrays.asList(81, 77, 538, 71, 80, 83, 78),
+        assertEquals(List.of(81, 77, 538, 71, 80, 83, 78),
                 gsubWorkerForLatin.applyTransforms(getGlyphIds("platform", cmapLookup)));
     }
 

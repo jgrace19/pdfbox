@@ -23,7 +23,6 @@ import static java.lang.invoke.MethodHandles.lookup;
 import static java.lang.invoke.MethodType.methodType;
 import static java.util.Objects.nonNull;
 
-import java.io.ByteArrayOutputStream;
 import java.io.Closeable;
 import java.io.File;
 import java.io.IOException;
@@ -48,7 +47,6 @@ import java.nio.file.attribute.UserPrincipal;
 import java.security.AccessController;
 import java.security.PrivilegedAction;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -113,9 +111,7 @@ public final class IOUtils
      */
     public static byte[] toByteArray(InputStream in) throws IOException
     {
-        ByteArrayOutputStream baout = new ByteArrayOutputStream();
-        copy(in, baout);
-        return baout.toByteArray();
+        return in.readAllBytes();
     }
 
     /**
@@ -127,15 +123,7 @@ public final class IOUtils
      */
     public static long copy(InputStream input, OutputStream output) throws IOException
     {
-        byte[] buffer = new byte[4096];
-        long count = 0;
-        int n = 0;
-        while (-1 != (n = input.read(buffer)))
-        {
-            output.write(buffer, 0, n);
-            count += n;
-        }
-        return count;
+        return input.transferTo(output);
     }
 
     /**
@@ -494,7 +482,7 @@ public final class IOUtils
 
             UserPrincipal owner = aclView.getOwner();
 
-            Set<AclEntryPermission> aclPermissions = new HashSet<>(Arrays.asList(
+            Set<AclEntryPermission> aclPermissions = new HashSet<>(Set.of(
                 AclEntryPermission.READ_DATA,
                 AclEntryPermission.WRITE_DATA,
                 AclEntryPermission.APPEND_DATA,
