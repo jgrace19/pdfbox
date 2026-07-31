@@ -64,9 +64,9 @@ public final class PDFontFactory
     private static class FontType
     {
         private static final List<String> cidType0Types //
-                = Arrays.asList(COSName.TYPE1.getName(), FONT_TYPE1C);
+                = List.of(COSName.TYPE1.getName(), FONT_TYPE1C);
         private static final List<String> cidType2Types //
-                = Arrays.asList(COSName.TRUE_TYPE.getName(), COSName.OPEN_TYPE.getName());
+                = List.of(COSName.TRUE_TYPE.getName(), COSName.OPEN_TYPE.getName());
         private final COSName type;
         private final COSName subtype;
 

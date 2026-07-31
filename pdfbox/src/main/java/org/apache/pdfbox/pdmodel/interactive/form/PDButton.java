@@ -256,7 +256,7 @@ public abstract class PDButton extends PDTerminalField
             String stringValue = ((COSString) value).getString();
             if (stringValue.isEmpty())
             {
-                return Collections.emptyList();
+                return List.of();
             }
             return Collections.singletonList(stringValue);
         }
@@ -264,7 +264,7 @@ public abstract class PDButton extends PDTerminalField
         {
             return ((COSArray) value).toCOSStringStringList();
         }
-        return Collections.emptyList();
+        return List.of();
     }
     
     /**

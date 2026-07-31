@@ -28,7 +28,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
-import org.apache.pdfbox.io.IOUtils;
 
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.font.PDFont;
@@ -115,9 +114,9 @@ public class GlyphLayoutFontLoaderAwt
         Objects.requireNonNull(inputStream, "InputStream must not be null");
 
         // Copy font stream into memory to read it twice for creation of PDType0Font and AWT Font
-        try (ByteArrayInputStream bais = new ByteArrayInputStream(IOUtils.toByteArray(inputStream)))
+        try (var bais = new ByteArrayInputStream(inputStream.readAllBytes()))
         {
-            PDType0Font pdType0Font = PDType0Font.load(pdDocument, bais, embedSubset);
+            var pdType0Font = PDType0Font.load(pdDocument, bais, embedSubset);
             bais.reset();
             loadAwtFont(pdType0Font, bais, fontOptions);
             return pdType0Font;

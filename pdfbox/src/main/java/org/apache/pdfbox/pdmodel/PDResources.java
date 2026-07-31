@@ -18,9 +18,9 @@ package org.apache.pdfbox.pdmodel;
 
 import java.io.IOException;
 import java.lang.ref.SoftReference;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 import org.apache.pdfbox.cos.COSBase;
 import org.apache.pdfbox.cos.COSDictionary;
@@ -583,7 +583,7 @@ public final class PDResources implements COSObjectable
     private Iterable<COSName> getNames(COSName kind)
     {
         COSDictionary dict = resources.getCOSDictionary(kind);
-        return dict != null ? dict.keySet() : Collections.emptySet();
+        return dict != null ? dict.keySet() : Set.of();
     }
 
     /**

@@ -25,13 +25,12 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
-import java.util.Arrays;
+import java.util.List;
 
 import javax.imageio.ImageIO;
 
 import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.cos.COSName;
-import org.apache.pdfbox.io.IOUtils;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.graphics.color.PDDeviceCMYK;
 import org.apache.pdfbox.pdmodel.graphics.color.PDDeviceGray;
@@ -305,9 +304,9 @@ class JPEGFactoryTest
         {
             PDImageXObject img =
                     (PDImageXObject) doc.getPage(0).getResources().getXObject(COSName.getPDFName("Im1"));
-            try (InputStream dctStream = img.createInputStream(Arrays.asList(COSName.DCT_DECODE.getName())))
+            try (InputStream dctStream = img.createInputStream(List.of(COSName.DCT_DECODE.getName())))
             {
-                assertArrayEquals(IOUtils.toByteArray(expected), IOUtils.toByteArray(dctStream));
+                assertArrayEquals(expected.readAllBytes(), dctStream.readAllBytes());
             }
         }
     }

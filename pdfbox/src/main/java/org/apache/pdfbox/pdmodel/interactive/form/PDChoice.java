@@ -237,7 +237,7 @@ public abstract class PDChoice extends PDVariableText
     public List<Integer> getSelectedOptionsIndex()
     {
         COSArray value = getCOSObject().getCOSArray(COSName.I);
-        return value != null ? value.toCOSNumberIntegerList() : Collections.emptyList();
+        return value != null ? value.toCOSNumberIntegerList() : List.of();
     }
 
     /**
@@ -471,7 +471,7 @@ public abstract class PDChoice extends PDVariableText
         {
             return ((COSArray) value).toCOSStringStringList();
         }
-        return Collections.emptyList();
+        return List.of();
     }
 
     @Override

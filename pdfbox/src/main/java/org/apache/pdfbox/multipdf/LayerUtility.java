@@ -20,8 +20,6 @@ import java.awt.geom.AffineTransform;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import org.apache.commons.logging.Log;
@@ -147,7 +145,7 @@ public class LayerUtility
     }
 
     private static final Set<String> PAGE_TO_FORM_FILTER =
-            new HashSet<>(Arrays.asList("Group", "LastModified", "Metadata"));
+            Set.of("Group", "LastModified", "Metadata");
 
     /**
      * Imports a page from some PDF file as a Form XObject so it can be placed on another page

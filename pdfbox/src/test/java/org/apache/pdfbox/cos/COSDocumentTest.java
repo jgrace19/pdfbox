@@ -16,9 +16,9 @@
  */
 package org.apache.pdfbox.cos;
 
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -33,7 +33,7 @@ class COSDocumentTest
         Map<COSObjectKey, Long> xrefTable = new HashMap<>();
         xrefTable.put(null, 10L);
         document.addXRefTable(xrefTable);
-        assertEquals(Collections.emptyList(), document.getObjectsByType(COSName.T));
+        assertEquals(List.of(), document.getObjectsByType(COSName.T));
         assertNull(document.getLinearizedDictionary());
     }
 }

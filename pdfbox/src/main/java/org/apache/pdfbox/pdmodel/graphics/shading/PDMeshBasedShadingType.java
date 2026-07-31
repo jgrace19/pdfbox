@@ -23,7 +23,6 @@ import java.io.EOFException;
 import java.io.InputStream;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 import javax.imageio.stream.ImageInputStream;
@@ -65,7 +64,7 @@ abstract class PDMeshBasedShadingType extends PDShadingType4
         COSDictionary dict = getCOSObject();
         if (!(dict instanceof COSStream))
         {
-            return Collections.emptyList();
+            return List.of();
         }
         PDRange rangeX = getDecodeForParameter(0);
         PDRange rangeY = getDecodeForParameter(1);
@@ -73,7 +72,7 @@ abstract class PDMeshBasedShadingType extends PDShadingType4
             Float.compare(rangeX.getMin(), rangeX.getMax()) == 0 ||
             Float.compare(rangeY.getMin(), rangeY.getMax()) == 0)
         {
-            return Collections.emptyList();
+            return List.of();
         }
         int bitsPerFlag = getBitsPerFlag();
         PDRange[] colRange = new PDRange[getNumberOfColorComponents()];

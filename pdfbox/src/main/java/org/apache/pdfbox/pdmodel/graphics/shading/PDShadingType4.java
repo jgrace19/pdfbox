@@ -23,7 +23,6 @@ import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 import javax.imageio.stream.ImageInputStream;
@@ -96,7 +95,7 @@ public class PDShadingType4 extends PDTriangleBasedShadingType
         COSDictionary dict = getCOSObject();
         if (!(dict instanceof COSStream))
         {
-            return Collections.emptyList();
+            return List.of();
         }
         PDRange rangeX = getDecodeForParameter(0);
         PDRange rangeY = getDecodeForParameter(1);
@@ -104,7 +103,7 @@ public class PDShadingType4 extends PDTriangleBasedShadingType
             Float.compare(rangeX.getMin(), rangeX.getMax()) == 0 ||
             Float.compare(rangeY.getMin(), rangeY.getMax()) == 0)
         {
-            return Collections.emptyList();
+            return List.of();
         }
         PDRange[] colRange = new PDRange[getNumberOfColorComponents()];
         for (int i = 0; i < colRange.length; ++i)

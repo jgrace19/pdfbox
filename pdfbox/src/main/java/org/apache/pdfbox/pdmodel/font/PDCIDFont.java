@@ -17,7 +17,6 @@
 package org.apache.pdfbox.pdmodel.font;
 
 import java.io.IOException;
-import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -31,7 +30,6 @@ import org.apache.pdfbox.cos.COSDictionary;
 import org.apache.pdfbox.cos.COSName;
 import org.apache.pdfbox.cos.COSNumber;
 import org.apache.pdfbox.cos.COSStream;
-import org.apache.pdfbox.io.IOUtils;
 import org.apache.pdfbox.pdmodel.common.COSObjectable;
 import org.apache.pdfbox.util.Vector;
 
@@ -427,9 +425,9 @@ public abstract class PDCIDFont implements COSObjectable, PDFontLike, PDVectorFo
         if (stream != null)
         {
             byte[] mapAsBytes;
-            try (InputStream is = stream.createInputStream())
+            try (var is = stream.createInputStream())
             {
-                mapAsBytes = IOUtils.toByteArray(is);
+                mapAsBytes = is.readAllBytes();
             }
             int numberOfInts = mapAsBytes.length / 2;
             cid2gid = new int[numberOfInts];

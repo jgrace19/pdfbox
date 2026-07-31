@@ -29,7 +29,6 @@ import java.awt.image.BufferedImage;
 import java.awt.image.DataBufferInt;
 import java.io.File;
 import java.io.IOException;
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
@@ -190,7 +189,7 @@ class TestOptionalContentGroups
 
             PDOptionalContentProperties ocgs = catalog.getOCProperties();
             assertEquals(BaseState.ON, ocgs.getBaseState());
-            Set<String> names = new java.util.HashSet<>(Arrays.asList(ocgs.getGroupNames()));
+            Set<String> names = Set.of(ocgs.getGroupNames());
             assertEquals(3, names.size());
             assertTrue(names.contains("background"));
 

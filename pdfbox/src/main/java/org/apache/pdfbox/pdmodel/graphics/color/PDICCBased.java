@@ -247,7 +247,7 @@ public final class PDICCBased extends PDCIEBasedColorSpace
     {
         byte[] bytes = Arrays.copyOfRange(profile.getData(ICC_Profile.icSigHead),
                 ICC_Profile.icHdrModel, ICC_Profile.icHdrModel + 7);
-        String deviceModel = new String(bytes, StandardCharsets.US_ASCII).trim();
+        String deviceModel = new String(bytes, StandardCharsets.US_ASCII).strip();
         return deviceModel.equals("sRGB");
     }
 
