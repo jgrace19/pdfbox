@@ -18,10 +18,12 @@ package org.apache.pdfbox.examples.signature;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.OutputStream;
 import java.math.BigInteger;
+import java.net.URISyntaxException;
 import java.net.URL;
-import java.net.URLConnection;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.security.DigestInputStream;
 import java.security.MessageDigest;
@@ -31,7 +33,6 @@ import java.util.Random;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
-import org.apache.pdfbox.io.IOUtils;
 import org.apache.pdfbox.util.Hex;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.operator.DefaultDigestAlgorithmIdentifierFinder;
@@ -54,6 +55,12 @@ public class TSAClient
 
     private static final DigestAlgorithmIdentifierFinder ALGORITHM_OID_FINDER =
             new DefaultDigestAlgorithmIdentifierFinder();
+
+    // Match URLConnection default of following same-protocol redirects (and http→https).
+    private static final HttpClient HTTP_CLIENT = HttpClient.newBuilder()
+            .version(HttpClient.Version.HTTP_1_1)
+            .followRedirects(HttpClient.Redirect.NORMAL)
+            .build();
 
     private final URL url;
     private final String username;
@@ -158,42 +165,40 @@ public class TSAClient
         LOG.debug("Opening connection to TSA server");
 
         // todo: support proxy servers
-        URLConnection connection = url.openConnection();
-        connection.setDoOutput(true);
-        connection.setDoInput(true);
-        connection.setRequestProperty("Content-Type", "application/timestamp-query");
+        HttpRequest.Builder requestBuilder;
+        try
+        {
+            requestBuilder = HttpRequest.newBuilder(url.toURI())
+                    .header("Content-Type", "application/timestamp-query")
+                    .POST(HttpRequest.BodyPublishers.ofByteArray(request));
+        }
+        catch (URISyntaxException e)
+        {
+            throw new IOException("Invalid TSA URL: " + url, e);
+        }
 
         LOG.debug("Established connection to TSA server");
 
         if (username != null && password != null && !username.isEmpty() && !password.isEmpty())
         {
-            String contentEncoding = connection.getContentEncoding();
-            if (contentEncoding == null)
-            {
-                contentEncoding = StandardCharsets.UTF_8.name();
-            }
-            connection.setRequestProperty("Authorization", 
+            requestBuilder.header("Authorization",
                     "Basic " + Base64.getEncoder().encodeToString(
-                            (username + ":" + password).getBytes(contentEncoding)));
-        }
-
-        // read response
-        try (OutputStream output = connection.getOutputStream())
-        {
-            output.write(request);
-        }
-        catch (IOException ex)
-        {
-            LOG.error("Exception when writing to " + this.url, ex);
-            throw ex;
+                            (username + ":" + password).getBytes(StandardCharsets.UTF_8)));
         }
 
         LOG.debug("Waiting for response from TSA server");
 
         byte[] response;
-        try (InputStream input = connection.getInputStream())
+        try
         {
-            response = IOUtils.toByteArray(input);
+            HttpResponse<byte[]> httpResponse =
+                    HTTP_CLIENT.send(requestBuilder.build(), HttpResponse.BodyHandlers.ofByteArray());
+            response = httpResponse.body();
+        }
+        catch (InterruptedException e)
+        {
+            Thread.currentThread().interrupt();
+            throw new IOException("Interrupted while reading from " + this.url, e);
         }
         catch (IOException ex)
         {

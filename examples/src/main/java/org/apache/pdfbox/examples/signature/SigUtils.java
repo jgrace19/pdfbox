@@ -19,10 +19,11 @@ package org.apache.pdfbox.examples.signature;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.net.HttpURLConnection;
 import java.net.URI;
 import java.net.URISyntaxException;
-import java.net.URL;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.security.GeneralSecurityException;
 import java.security.MessageDigest;
 import java.security.cert.CertificateException;
@@ -74,6 +75,13 @@ import org.bouncycastle.util.Store;
 public class SigUtils
 {
     private static final Log LOG = LogFactory.getLog(SigUtils.class);
+
+    // Do not follow redirects automatically; openURL() mirrors HttpURLConnection by
+    // following same-protocol redirects and a narrow http→https case.
+    private static final HttpClient HTTP_CLIENT = HttpClient.newBuilder()
+            .version(HttpClient.Version.HTTP_1_1)
+            .followRedirects(HttpClient.Redirect.NEVER)
+            .build();
 
     private SigUtils()
     {
@@ -424,7 +432,7 @@ public class SigUtils
     }
 
     /**
-     * Like {@link URL#openStream()} but will follow redirection from http to https.
+     * Like {@link java.net.URL#openStream()} but will follow redirection from http to https.
      *
      * @param urlString
      * @return
@@ -433,35 +441,74 @@ public class SigUtils
      */
     public static InputStream openURL(String urlString) throws IOException, URISyntaxException
     {
-        URL url = new URI(urlString).toURL();
+        URI uri = new URI(urlString);
         if (!urlString.startsWith("http"))
         {
             // so that ftp is still supported
-            return url.openStream();
+            return uri.toURL().openStream();
         }
-        HttpURLConnection con = (HttpURLConnection) url.openConnection();
-        int responseCode = con.getResponseCode();
-        LOG.info(responseCode + " " + con.getResponseMessage());
-        if (responseCode == HttpURLConnection.HTTP_MOVED_TEMP ||
-            responseCode == HttpURLConnection.HTTP_MOVED_PERM ||
-            responseCode == HttpURLConnection.HTTP_SEE_OTHER)
+        HttpResponse<InputStream> response = sendGet(uri);
+        int responseCode = response.statusCode();
+        LOG.info(Integer.toString(responseCode));
+        if (responseCode == 301 || responseCode == 302 || responseCode == 303)
         {
-            String location = con.getHeaderField("Location");
-            if (urlString.startsWith("http://") &&
-                location.startsWith("https://") &&
-                urlString.substring(7).equals(location.substring(8)))
+            String location = response.headers().firstValue("Location").orElse(null);
+            if (shouldFollowRedirect(urlString, location))
             {
-                // redirection from http:// to https://
+                // same-protocol (HttpURLConnection default) or narrow http→https
                 // change this code if you want to be more flexible (but think about security!)
                 LOG.info("redirection to " + location + " followed");
-                con.disconnect();
-                con = (HttpURLConnection) new URI(location).toURL().openConnection();
+                response.body().close();
+                response = sendGet(new URI(location));
+                responseCode = response.statusCode();
+                LOG.info(Integer.toString(responseCode));
             }
             else
             {
                 LOG.info("redirection to " + location + " ignored");
             }
         }
-        return new ConnectedInputStream(con, con.getInputStream());
+        // HttpURLConnection.getInputStream() fails for HTTP error statuses; mirror that here.
+        if (responseCode >= 400)
+        {
+            response.body().close();
+            throw new IOException("Server returned HTTP response code: " + responseCode +
+                    " for URL: " + urlString);
+        }
+        return new ConnectedInputStream(response.body());
+    }
+
+    /**
+     * Follow same-protocol redirects like {@code HttpURLConnection}, plus the historical
+     * http→https case when only the scheme changes.
+     */
+    public static boolean shouldFollowRedirect(String urlString, String location)
+    {
+        if (location == null)
+        {
+            return false;
+        }
+        if ((urlString.startsWith("http://") && location.startsWith("http://")) ||
+            (urlString.startsWith("https://") && location.startsWith("https://")))
+        {
+            return true;
+        }
+        return urlString.startsWith("http://") &&
+               location.startsWith("https://") &&
+               urlString.substring(7).equals(location.substring(8));
+    }
+
+    private static HttpResponse<InputStream> sendGet(URI uri) throws IOException
+    {
+        HttpRequest request = HttpRequest.newBuilder(uri).GET().build();
+        try
+        {
+            return HTTP_CLIENT.send(request, HttpResponse.BodyHandlers.ofInputStream());
+        }
+        catch (InterruptedException e)
+        {
+            Thread.currentThread().interrupt();
+            throw new IOException("Interrupted while fetching " + uri, e);
+        }
     }
 }
