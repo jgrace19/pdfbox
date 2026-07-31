@@ -5,7 +5,7 @@ Apache Preflight <http://pdfbox.apache.org/>
 The Apache Preflight library is an open source Java tool that implements 
 a parser compliant with the ISO-19005 specification.
 
-You need Java 6 (or higher) and Maven 2 <http://maven.apache.org/> to
+You need Java 11 (or higher) and Maven 3 <http://maven.apache.org/> to
 build Preflight. The recommended build command is:
 
     mvn clean install
