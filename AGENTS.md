@@ -138,3 +138,33 @@ tracker, pull request, comment, or external service.
 - Avoid introducing new runtime dependencies unless necessary.
   Security-sensitive or cryptographic dependencies require maintainer review.
 - For questions, use the [Users Mailing List](https://pdfbox.apache.org/mailinglists.html).
+
+## Cursor Cloud specific instructions
+
+Standard build/test commands are in the **Building** section above and in `README.md`;
+this section only records non-obvious environment caveats for the Cloud VM.
+
+- **Maven 3.9+ is required.** The `trunk`/`4.0.0-SNAPSHOT` build enforces
+  `[3.9,)` via the enforcer plugin, so Ubuntu's apt Maven (3.8.7 at
+  `/usr/bin/mvn`) is too old and fails immediately. The VM has Maven 3.9.9
+  installed at `/opt/maven` and exposed on `PATH` via `/usr/local/bin/mvn`
+  (which shadows the apt one); confirm with `mvn -version` before building.
+- **JDK:** Java 21 is installed and builds the Java 11 sources fine (no toolchain
+  setup needed).
+- **Restricted network egress.** Only `repo.maven.apache.org` is reachable for
+  Maven artifacts; `repo1.maven.org`, `dlcdn.apache.org`, and
+  `archive.apache.org` are blocked. Maven is already pointed at a reachable
+  mirror, so normal dependency resolution works.
+- **Some tests download fixtures from `issues.apache.org` and will fail offline.**
+  Modules like `fontbox` and `pdfbox` use the `download-maven-plugin` to fetch
+  test PDFs/fonts attached to JIRA issues during `generate-test-resources`.
+  Because `issues.apache.org` is blocked, `mvn test` on those modules fails with
+  `Connection reset` before any test runs. `xmpbox` tests run fully offline. To
+  run the network-dependent test suites, allow `issues.apache.org` in the Cloud
+  Agent network settings, or build/test with `-DskipTests` when you only need
+  the jars.
+- **Runnable artifacts** (after `mvn -DskipTests install`):
+  `app/target/pdfbox-app-<version>.jar` is the aggregated CLI
+  (`java -jar ... <command>`, e.g. `fromtext`, `export:text`, `render`).
+  `debugger-app/target/debugger-app-<version>.jar` is the Swing PDFDebugger GUI
+  and needs a graphical display.
