@@ -42,4 +42,5 @@ jobs:
           cache: maven
 
       - name: Build and test
-        run: mvn -B -V clean verify -DskipITs
+        # pdfa.org returns 403 for the Isartor suite; skip that download in CI
+        run: mvn -B -V clean verify -DskipITs -Dskip-isartor=true
