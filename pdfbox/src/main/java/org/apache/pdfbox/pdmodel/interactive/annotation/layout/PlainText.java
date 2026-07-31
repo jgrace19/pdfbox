@@ -21,7 +21,6 @@ import java.text.AttributedString;
 import java.text.BreakIterator;
 import java.text.AttributedCharacterIterator.Attribute;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 import org.apache.pdfbox.pdmodel.font.PDFont;
@@ -155,7 +154,7 @@ public class PlainText
         {
             if (width <= 0)
             {
-                return Collections.emptyList();
+                return List.of();
             }
             BreakIterator iterator = BreakIterator.getLineInstance();
             iterator.setText(textContent);

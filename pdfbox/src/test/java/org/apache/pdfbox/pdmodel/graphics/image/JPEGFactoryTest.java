@@ -23,7 +23,7 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 
 import java.util.Arrays;
 
@@ -169,13 +169,6 @@ class JPEGFactoryTest
     @Test
     void testCreateFromImageINT_ARGB() throws IOException
     {
-        // workaround Open JDK bug
-        // https://bugs.java.com/bugdatabase/JDK-7044758
-        if (System.getProperty("java.runtime.name").equals("OpenJDK Runtime Environment") &&
-            System.getProperty("java.specification.version").equals("1.8"))
-        {
-            return;
-        }
         try (InputStream is = JPEGFactoryTest.class.getResourceAsStream("jpeg.jpg"))
         {
             PDDocument document = new PDDocument();
@@ -214,15 +207,6 @@ class JPEGFactoryTest
     @Test
     void testCreateFromImage4BYTE_ABGR() throws IOException
     {
-        // workaround Open JDK bug
-        // http://bugs.java.com/bugdatabase/view_bug.do?bug_id=7044758
-        if (System.getProperty("java.runtime.name").equals("OpenJDK Runtime Environment")
-                && (System.getProperty("java.specification.version").equals("1.6")
-                || System.getProperty("java.specification.version").equals("1.7")
-                || System.getProperty("java.specification.version").equals("1.8")))
-        {
-            return;
-        }
         try (InputStream is = JPEGFactoryTest.class.getResourceAsStream("jpeg.jpg"))
         {
             PDDocument document = new PDDocument();
@@ -262,15 +246,6 @@ class JPEGFactoryTest
     @Test
     void testCreateFromImageUSHORT_555_RGB() throws IOException
     {
-        // workaround Open JDK bug
-        // http://bugs.java.com/bugdatabase/view_bug.do?bug_id=7044758
-        if (System.getProperty("java.runtime.name").equals("OpenJDK Runtime Environment")
-                && (System.getProperty("java.specification.version").equals("1.6")
-                || System.getProperty("java.specification.version").equals("1.7")
-                || System.getProperty("java.specification.version").equals("1.8")))
-        {
-            return;
-        }
         try (InputStream is = JPEGFactoryTest.class.getResourceAsStream("jpeg.jpg"))
         {
             PDDocument document = new PDDocument();
@@ -309,7 +284,7 @@ class JPEGFactoryTest
     @Test
     void testPDFBox5137() throws IOException
     {
-        byte[] ba = Files.readAllBytes(Paths.get("target/imgs", "PDFBOX-5196-lotus.jpg"));
+        byte[] ba = Files.readAllBytes(Path.of("target/imgs", "PDFBOX-5196-lotus.jpg"));
 
         PDDocument document = new PDDocument();
 

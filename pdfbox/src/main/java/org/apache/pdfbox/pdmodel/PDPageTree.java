@@ -28,7 +28,6 @@ import org.apache.pdfbox.cos.COSName;
 import org.apache.pdfbox.pdmodel.common.COSObjectable;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -153,7 +152,7 @@ public class PDPageTree implements COSObjectable, Iterable<PDPage>
         if (kids == null)
         {
             // probably a malformed PDF
-            return Collections.emptyList();
+            return List.of();
         }
 
         int size = kids.size();

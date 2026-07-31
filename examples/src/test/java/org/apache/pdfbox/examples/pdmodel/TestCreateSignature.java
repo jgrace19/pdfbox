@@ -41,8 +41,11 @@ import java.net.InetAddress;
 import java.net.SocketTimeoutException;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.nio.file.Files;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.security.GeneralSecurityException;
 import java.security.KeyStore;
 import java.security.MessageDigest;
@@ -66,8 +69,6 @@ import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-
-import javax.net.ssl.HttpsURLConnection;
 
 import org.apache.commons.net.ntp.NTPUDPClient;
 import org.apache.commons.net.ntp.TimeInfo;
@@ -159,7 +160,7 @@ class TestCreateSignature
 
     private static Collection<Boolean> signingTypes()
     {
-        return Arrays.asList(false, true);
+        return List.of(false, true);
     }
 
     @BeforeAll
@@ -213,17 +214,31 @@ class TestCreateSignature
             String dateString;
             try
             {
-                HttpsURLConnection con = (HttpsURLConnection) new URI("https://www.google.com/").toURL().openConnection();
-                if (con.getResponseCode() != HttpsURLConnection.HTTP_OK)
+                HttpClient client = HttpClient.newBuilder()
+                        .followRedirects(HttpClient.Redirect.NORMAL)
+                        .build();
+                HttpRequest request = HttpRequest.newBuilder(URI.create("https://www.google.com/"))
+                        .GET()
+                        .build();
+                HttpResponse<Void> response = client.send(request, HttpResponse.BodyHandlers.discarding());
+                if (response.statusCode() != 200)
                 {
-                    System.out.println("Google returns " + con.getResponseCode());
+                    System.out.println("Google returns " + response.statusCode());
                     return;
                 }
-                dateString = con.getHeaderField("Date");
-                con.disconnect();
+                dateString = response.headers().firstValue("Date").orElse(null);
+                if (dateString == null)
+                {
+                    System.out.println("Google did not return a Date header");
+                    return;
+                }
             }
-            catch (IOException ioex)
+            catch (IOException | InterruptedException ioex)
             {
+                if (ioex instanceof InterruptedException)
+                {
+                    Thread.currentThread().interrupt();
+                }
                 System.out.println("failed to access google: " + ioex.getMessage());
                 return;
             }
@@ -294,7 +309,7 @@ class TestCreateSignature
                    TSPException, CertificateVerificationException
     {
         // mock TSA response content
-        byte[] content = Files.readAllBytes(Paths.get(IN_DIR, TSA_RESPONSE));
+        byte[] content = Files.readAllBytes(Path.of(IN_DIR, TSA_RESPONSE));
 
         // mock TSA server (RFC 3161)
         MockHttpServer mockServer = new MockHttpServer(externallySign ? 15371 : 15372);

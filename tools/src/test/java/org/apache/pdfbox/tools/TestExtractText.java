@@ -24,9 +24,9 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.io.UnsupportedEncodingException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.nio.file.InvalidPathException;
 
 import org.junit.jupiter.api.Test;
@@ -57,8 +57,8 @@ class TestExtractText
     static void setupFilenames()
     {
         // the filename representation is platform dependent
-        filename1 = Paths.get(TESTFILE1).toString();
-        filename2 = Paths.get(TESTFILE2).toString();
+        filename1 = Path.of(TESTFILE1).toString();
+        filename2 = Path.of(TESTFILE2).toString();
     }
 
     @BeforeEach
@@ -190,7 +190,7 @@ class TestExtractText
                 "export:text", "-i", TESTFILE2, "-encoding", "UTF-8", //
                 "-addFileName", "-o", path.toString() });
 
-        String result = new String(Files.readAllBytes(path), "UTF-8");
+        String result = Files.readString(path, StandardCharsets.UTF_8);
         assertFalse(result.contains("PDF1"));
         assertFalse(result.contains("PDF2"));
         assertFalse(result.contains("PDF file: " + filename1));
@@ -227,7 +227,7 @@ class TestExtractText
                 "export:text", "-i", TESTFILE2, "-encoding", "UTF-8",
                 "-addFileName", "-o", path.toString(), "-append" });
 
-        String result = new String(Files.readAllBytes(path), "UTF-8");
+        String result = Files.readString(path, StandardCharsets.UTF_8);
         assertTrue(result.contains("PDF1"));
         assertTrue(result.contains("PDF2"));
         assertTrue(result.contains("PDF file: " + filename1));
@@ -262,7 +262,7 @@ class TestExtractText
         PDFBox.main(new String[] { "export:text", "-rotationMagic", "-i", TESTFILE3,
             "-o", path.toString() });
 
-        String result = new String(Files.readAllBytes(path), "UTF-8");
+        String result = Files.readString(path, StandardCharsets.UTF_8);
         assertTrue(result.contains("Horizontal Text"));
         assertTrue(result.contains("Vertical Text"));
     }

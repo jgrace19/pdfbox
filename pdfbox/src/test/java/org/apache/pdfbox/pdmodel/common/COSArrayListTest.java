@@ -23,7 +23,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 import org.apache.pdfbox.Loader;
@@ -219,7 +218,7 @@ class COSArrayListTest
         int positionToRemove = 2;
         PDAnnotation toBeRemoved = annotationsList.get(positionToRemove);
 
-        List<PDAnnotation> toBeRemovedInstances = Collections.singletonList(toBeRemoved);
+        List<PDAnnotation> toBeRemovedInstances = List.of(toBeRemoved);
 
         assertTrue(cosArrayList.removeAll(toBeRemovedInstances),
                 "Remove operation shall return true");
@@ -263,7 +262,7 @@ class COSArrayListTest
         int positionToRemove = 1;
         PDAnnotation toBeRemoved = annotationsList.get(positionToRemove);
 
-        List<PDAnnotation> toBeRemovedInstances = Collections.singletonList(toBeRemoved);
+        List<PDAnnotation> toBeRemovedInstances = List.of(toBeRemoved);
 
         assertTrue(cosArrayList.removeAll(toBeRemovedInstances),
                 "Remove operation shall return true");

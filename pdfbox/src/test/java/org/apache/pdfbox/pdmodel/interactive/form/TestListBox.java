@@ -23,7 +23,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 import org.apache.pdfbox.cos.COSArray;
@@ -202,7 +201,7 @@ class TestListBox
         choice.setOptions(null);
         assertNull(choice.getCOSObject().getItem(COSName.OPT));
         // if there is no Opt entry an empty List shall be returned
-        assertEquals(Collections.emptyList(), choice.getOptions());
+        assertEquals(List.of(), choice.getOptions());
     }
 
     @Test
@@ -237,9 +236,9 @@ class TestListBox
         assertNull(choice.getCOSObject().getItem(COSName.OPT));
             
         // if there is no Opt entry an empty list shall be returned
-        assertEquals(Collections.emptyList(), choice.getOptions());
-        assertEquals(Collections.emptyList(), choice.getOptionsDisplayValues());
-        assertEquals(Collections.emptyList(), choice.getOptionsExportValues());
+        assertEquals(List.of(), choice.getOptions());
+        assertEquals(List.of(), choice.getOptionsDisplayValues());
+        assertEquals(List.of(), choice.getOptionsExportValues());
     }
 
     @Test

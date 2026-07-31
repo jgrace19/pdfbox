@@ -17,7 +17,6 @@
 package org.apache.pdfbox.pdmodel.interactive.digitalsignature;
 
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
 import org.apache.pdfbox.cos.COSArray;
@@ -279,7 +278,7 @@ public class PDSeedValue implements COSObjectable
     public List<String> getSubFilter()
     {
         COSArray fields = dictionary.getCOSArray(COSName.SUB_FILTER);
-        return fields != null ? fields.toCOSNameStringList() : Collections.emptyList();
+        return fields != null ? fields.toCOSNameStringList() : List.of();
     }
 
     /**
@@ -305,7 +304,7 @@ public class PDSeedValue implements COSObjectable
     public List<String> getDigestMethod()
     {
         COSArray fields = dictionary.getCOSArray(COSName.DIGEST_METHOD);
-        return fields != null ? fields.toCOSNameStringList() : Collections.emptyList();
+        return fields != null ? fields.toCOSNameStringList() : List.of();
     }
 
     /**
@@ -377,7 +376,7 @@ public class PDSeedValue implements COSObjectable
     public List<String> getReasons()
     {
         COSArray fields = dictionary.getCOSArray(COSName.REASONS);
-        return fields != null ? fields.toCOSNameStringList() : Collections.emptyList();
+        return fields != null ? fields.toCOSNameStringList() : List.of();
     }
 
     /**
@@ -492,7 +491,7 @@ public class PDSeedValue implements COSObjectable
     public List<String> getLegalAttestation()
     {
         COSArray fields = dictionary.getCOSArray(COSName.LEGAL_ATTESTATION);
-        return fields != null ? fields.toCOSNameStringList() : Collections.emptyList();
+        return fields != null ? fields.toCOSNameStringList() : List.of();
     }
 
     /**

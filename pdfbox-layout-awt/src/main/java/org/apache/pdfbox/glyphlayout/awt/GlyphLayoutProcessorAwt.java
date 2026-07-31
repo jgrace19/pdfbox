@@ -37,8 +37,7 @@ import org.apache.pdfbox.pdmodel.font.PDType0Font;
 
 
 /**
- * Processor for glyph layout. Note that this will work fully only in JDK9 or higher.
- * DIN 91379 characters will work with JDK8.
+ * Processor for glyph layout. Note that this will work fully only in Java 11 or higher.
  * <p>
  * Use an object of this class only in one thread.
  *

@@ -20,7 +20,7 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 
 import org.junit.jupiter.api.Assertions;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -57,7 +57,7 @@ class TestEmbeddedFiles
         String[] args = new String[] { outputFile };
         EmbeddedFiles.main(args);
         ExtractEmbeddedFiles.main(args);
-        byte[] bytes = Files.readAllBytes(Paths.get(embeddedFile));
+        byte[] bytes = Files.readAllBytes(Path.of(embeddedFile));
         String content = new String(bytes, StandardCharsets.US_ASCII);
         Assertions.assertEquals("This is the contents of the embedded file", content);
         new File(embeddedFile).delete();
@@ -84,8 +84,8 @@ class TestEmbeddedFiles
         String s2 = new String(ba2, StandardCharsets.US_ASCII);
         assertEquals("This is the contents of the first embedded file", s1);
         assertEquals("This is the contents of the second embedded file", s2);
-        Files.delete(Paths.get(collectionFilename));
-        Files.delete(Paths.get(attachment1Filename));
-        Files.delete(Paths.get(attachment2Filename));
+        Files.delete(Path.of(collectionFilename));
+        Files.delete(Path.of(attachment1Filename));
+        Files.delete(Path.of(attachment2Filename));
     }
 }

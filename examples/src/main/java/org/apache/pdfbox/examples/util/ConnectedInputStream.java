@@ -18,21 +18,20 @@ package org.apache.pdfbox.examples.util;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.net.HttpURLConnection;
 
 /**
- * Delegate class to close the connection when the class gets closed.
+ * Delegate class to close the underlying HTTP response body stream when this
+ * stream is closed. With {@link java.net.http.HttpClient}, closing the body
+ * {@link InputStream} releases the associated connection.
  *
  * @author Tilman Hausherr
  */
 public class ConnectedInputStream extends InputStream
 {
-    HttpURLConnection con;
-    InputStream is;
+    private final InputStream is;
 
-    public ConnectedInputStream(HttpURLConnection con, InputStream is)
+    public ConnectedInputStream(InputStream is)
     {
-        this.con = con;
         this.is = is;
     }
 
@@ -88,6 +87,5 @@ public class ConnectedInputStream extends InputStream
     public void close() throws IOException
     {
         is.close();
-        con.disconnect();
     }    
 }

@@ -27,7 +27,6 @@ import java.net.URISyntaxException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 import org.junit.jupiter.api.Assertions;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -133,7 +132,7 @@ class RandomAccessReadBufferedFileTest
     void testPathConstructor() throws IOException, URISyntaxException
     {
         try (RandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
-                Paths.get(getClass().getResource("RandomAccessReadFile1.txt").toURI())))
+                Path.of(getClass().getResource("RandomAccessReadFile1.txt").toURI())))
         {
             assertEquals(130, randomAccessSource.length());
         }
@@ -256,7 +255,7 @@ class RandomAccessReadBufferedFileTest
     @Test
     void testReadFullyExact() throws IOException, URISyntaxException
     {
-        Path path = Paths.get(getClass().getResource("RandomAccessReadFile1.txt").toURI());
+        Path path = Path.of(getClass().getResource("RandomAccessReadFile1.txt").toURI());
         try (RandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(path))
         {
             int length = (int) randomAccessSource.length();

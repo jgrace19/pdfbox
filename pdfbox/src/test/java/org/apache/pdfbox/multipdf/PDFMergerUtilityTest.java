@@ -1283,7 +1283,7 @@ class PDFMergerUtilityTest
             Splitter splitter = new Splitter();
             for (PDPage page : doc.getPages())
             {
-                page.setAnnotations(Collections.emptyList());
+                page.setAnnotations(List.of());
             }
             splitter.setStartPage(1);
             splitter.setEndPage(2);

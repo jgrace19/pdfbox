@@ -31,8 +31,10 @@
 	</parent>
         
         <!-- enable the Bavaria tests with -Dskip-bavaria=false  -->
+        <!-- skip Isartor download/tests with -Dskip-isartor=true when pdfa.org is unreachable -->
         <properties>
             <skip-bavaria>true</skip-bavaria>
+            <skip-isartor>false</skip-isartor>
         </properties>
 
   <scm>
@@ -63,6 +65,10 @@
 								<exclude>**/integration/**</exclude>
 							</excludes>
                                                         <argLine>@{surefireArgLine}</argLine>
+                                                        <systemPropertyVariables>
+                                                                <skip-isartor>${skip-isartor}</skip-isartor>
+                                                                <skip-bavaria>${skip-bavaria}</skip-bavaria>
+                                                        </systemPropertyVariables>
 						</configuration>
 					</execution>
 					<execution>
@@ -117,6 +123,7 @@
                             <goal>wget</goal>
                         </goals>
                         <configuration>
+                            <skip>${skip-isartor}</skip>
                             <url>https://www.pdfa.org/wp-content/until2016_uploads/2011/08/isartor-pdfa-2008-08-13.zip</url>
                             <unpack>true</unpack>
                             <outputDirectory>${project.build.directory}/pdfs</outputDirectory>

@@ -34,7 +34,6 @@ import org.junit.jupiter.params.provider.MethodSource;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -80,7 +79,7 @@ class GsubWorkerForDfltTest
                 // No ligature - text passes through unchanged
                 Arguments.of("code", Arrays.asList(229, 293, 235, 237), "no ligature sequences"),
                 // Simple ligature
-                Arguments.of("fi", Collections.singletonList(407), "fi -> ligature"),
+                Arguments.of("fi", List.of(407), "fi -> ligature"),
                 // Ligature within word
                 Arguments.of("office", Arrays.asList(293, 257, 407, 229, 237), "ffi -> f + fi-ligature"),
                 // Multi-f sequence

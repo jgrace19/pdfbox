@@ -220,7 +220,7 @@ public class GlyphSubstitutionDataExtractor
             int coverageGlyphId = coverageTable.getGlyphId(i);
             int substituteGlyphId = coverageGlyphId + singleSubstTableFormat1.getDeltaGlyphID();
             putNewSubstitutionEntry(glyphSubstitutionMap, substituteGlyphId,
-                    Collections.singletonList(coverageGlyphId));
+                    List.of(coverageGlyphId));
         }
     }
 
@@ -244,7 +244,7 @@ public class GlyphSubstitutionDataExtractor
             int coverageGlyphId = coverageTable.getGlyphId(i);
             int substituteGlyphId = singleSubstTableFormat2.getSubstituteGlyphIDs()[i];
             putNewSubstitutionEntry(glyphSubstitutionMap, substituteGlyphId,
-                    Collections.singletonList(coverageGlyphId));
+                    List.of(coverageGlyphId));
         }
     }
 
@@ -314,7 +314,7 @@ public class GlyphSubstitutionDataExtractor
                 if (alternateGlyphId != coverageGlyphId)
                 {
                     putNewSubstitutionEntry(glyphSubstitutionMap, alternateGlyphId,
-                            Collections.singletonList(coverageGlyphId));
+                            List.of(coverageGlyphId));
                     break;
                 }
             }

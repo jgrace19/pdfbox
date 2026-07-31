@@ -237,7 +237,7 @@ public abstract class PDChoice extends PDVariableText
     public List<Integer> getSelectedOptionsIndex()
     {
         COSArray value = getCOSObject().getCOSArray(COSName.I);
-        return value != null ? value.toCOSNumberIntegerList() : Collections.emptyList();
+        return value != null ? value.toCOSNumberIntegerList() : List.of();
     }
 
     /**
@@ -465,13 +465,13 @@ public abstract class PDChoice extends PDVariableText
         COSBase value = getCOSObject().getDictionaryObject(name);
         if (value instanceof COSString)
         {
-            return Collections.singletonList(((COSString) value).getString());
+            return List.of(((COSString) value).getString());
         }
         else if (value instanceof COSArray)
         {
             return ((COSArray) value).toCOSStringStringList();
         }
-        return Collections.emptyList();
+        return List.of();
     }
 
     @Override

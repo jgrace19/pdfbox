@@ -5,7 +5,7 @@ Apache FontBox <http://pdfbox.apache.org/>
 The Apache FontBox library is an open source Java tool for working with
 PDF fonts.
 
-You need Java 6 (or higher) and Maven 2 <http://maven.apache.org/> to
+You need Java 11 (or higher) and Maven 3 <http://maven.apache.org/> to
 build FontBox. The recommended build command is:
 
     mvn clean install

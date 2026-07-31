@@ -17,7 +17,6 @@
 package org.apache.pdfbox.pdmodel.interactive.form;
 
 import java.io.IOException;
-import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 
@@ -58,7 +57,7 @@ public class PDPushButton extends PDButton
     @Override
     public List<String> getExportValues()
     {
-        return Collections.emptyList();
+        return List.of();
     }
     
     @Override
@@ -91,7 +90,7 @@ public class PDPushButton extends PDButton
     @Override
     public Set<String> getOnValues()
     {
-        return Collections.emptySet();
+        return Set.of();
     }
 
     @Override

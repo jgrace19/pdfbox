@@ -23,7 +23,6 @@ import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 import javax.imageio.stream.ImageInputStream;
@@ -90,7 +89,7 @@ public class PDShadingType5 extends PDTriangleBasedShadingType
         COSDictionary dict = getCOSObject();
         if (!(dict instanceof COSStream))
         {
-            return Collections.emptyList();
+            return List.of();
         }
         PDRange rangeX = getDecodeForParameter(0);
         PDRange rangeY = getDecodeForParameter(1);
@@ -98,7 +97,7 @@ public class PDShadingType5 extends PDTriangleBasedShadingType
             Float.compare(rangeX.getMin(), rangeX.getMax()) == 0 ||
             Float.compare(rangeY.getMin(), rangeY.getMax()) == 0)
         {
-            return Collections.emptyList();
+            return List.of();
         }
         int numPerRow = getVerticesPerRow();
         PDRange[] colRange = new PDRange[getNumberOfColorComponents()];
@@ -140,7 +139,7 @@ public class PDShadingType5 extends PDTriangleBasedShadingType
         if (rowNum < 2)
         {
             // must have at least two rows; if not, return empty list
-            return Collections.emptyList();
+            return List.of();
         }
         Vertex[][] latticeArray = new Vertex[rowNum][numPerRow];
         for (int i = 0; i < rowNum; i++)

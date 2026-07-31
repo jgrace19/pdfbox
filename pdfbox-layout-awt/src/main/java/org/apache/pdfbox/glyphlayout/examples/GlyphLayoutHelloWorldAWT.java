@@ -30,8 +30,8 @@ import org.apache.pdfbox.pdmodel.font.PDType0Font;
 
 /**
  * Creates a simple document with a TrueType font using GlyphLayoutProcessorAwt adapted from
- * org.apache.pdfbox.examples.pdmodel.HelloWorldTTF. Note that this will work fully only in JDK9 or
- * higher. DIN 91379 characters will work with JDK8.
+ * org.apache.pdfbox.examples.pdmodel.HelloWorldTTF. Note that this will work fully only in Java 11 or
+ * higher.
  */
 public class GlyphLayoutHelloWorldAWT
 {

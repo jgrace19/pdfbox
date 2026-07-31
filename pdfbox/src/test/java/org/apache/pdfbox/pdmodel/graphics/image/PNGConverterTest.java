@@ -30,9 +30,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.Hashtable;
 import javax.imageio.ImageIO;
+import java.util.List;
 
 import org.apache.pdfbox.cos.COSName;
 import org.apache.pdfbox.io.IOUtils;
@@ -275,13 +275,13 @@ class PNGConverterTest
 
         state.IHDR = invalidChunk;
         assertFalse(PNGConverter.checkConverterState(state));
-        state.IDATs = Collections.singletonList(validChunk);
+        state.IDATs = List.of(validChunk);
         assertFalse(PNGConverter.checkConverterState(state));
         state.IHDR = validChunk;
         assertTrue(PNGConverter.checkConverterState(state));
         state.IDATs = new ArrayList<>();
         assertFalse(PNGConverter.checkConverterState(state));
-        state.IDATs = Collections.singletonList(validChunk);
+        state.IDATs = List.of(validChunk);
         assertTrue(PNGConverter.checkConverterState(state));
 
         state.PLTE = invalidChunk;

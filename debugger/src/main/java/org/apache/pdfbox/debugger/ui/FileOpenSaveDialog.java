@@ -24,7 +24,7 @@ import java.awt.Component;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import org.apache.pdfbox.pdmodel.PDDocument;
 
 /**
@@ -88,7 +88,7 @@ public class FileOpenSaveDialog
             {
                 filename += "." + extension;
             }
-            Files.write(Paths.get(filename), bytes);
+            Files.write(Path.of(filename), bytes);
             return true;
         }
         return false;

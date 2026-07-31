@@ -25,7 +25,6 @@ import java.io.OutputStream;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -370,11 +369,11 @@ public class Overlay implements Closeable
     {
         if (contents == null)
         {
-            return Collections.emptyList();
+            return List.of();
         }
         if (contents instanceof COSStream)
         {
-            return Collections.singletonList((COSStream) contents);
+            return List.of((COSStream) contents);
         }
 
         List<COSStream> contentStreams = new ArrayList<>();

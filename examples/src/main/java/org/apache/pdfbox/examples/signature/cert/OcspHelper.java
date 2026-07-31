@@ -20,10 +20,11 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.net.HttpURLConnection;
 import java.net.URI;
 import java.net.URISyntaxException;
-import java.net.URL;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
@@ -78,6 +79,13 @@ import org.bouncycastle.operator.jcajce.JcaContentVerifierProviderBuilder;
 public class OcspHelper
 {
     private static final Log LOG = LogFactory.getLog(OcspHelper.class);
+
+    // Do not follow redirects automatically; performRequest() mirrors HttpURLConnection by
+    // following same-protocol redirects and a narrow http→https case.
+    private static final HttpClient HTTP_CLIENT = HttpClient.newBuilder()
+            .version(HttpClient.Version.HTTP_1_1)
+            .followRedirects(HttpClient.Redirect.NEVER)
+            .build();
 
     private final X509Certificate issuerCertificate;
     private final Date signDate;
@@ -461,54 +469,49 @@ public class OcspHelper
             throws IOException, OCSPException, URISyntaxException
     {
         OCSPReq request = generateOCSPRequest();
-        URL url = new URI(urlString).toURL();
-        HttpURLConnection httpConnection = (HttpURLConnection) url.openConnection();
+        URI uri = new URI(urlString);
+        HttpRequest httpRequest = HttpRequest.newBuilder(uri)
+                .header("Content-Type", "application/ocsp-request")
+                .header("Accept", "application/ocsp-response")
+                .POST(HttpRequest.BodyPublishers.ofByteArray(request.getEncoded()))
+                .build();
+        HttpResponse<InputStream> httpResponse;
         try
         {
-            httpConnection.setRequestProperty("Content-Type", "application/ocsp-request");
-            httpConnection.setRequestProperty("Accept", "application/ocsp-response");
-            httpConnection.setRequestMethod("POST");
-            httpConnection.setDoOutput(true);
-            try (OutputStream out = httpConnection.getOutputStream())
-            {
-                out.write(request.getEncoded());
-            }
+            httpResponse = HTTP_CLIENT.send(httpRequest, HttpResponse.BodyHandlers.ofInputStream());
+        }
+        catch (InterruptedException e)
+        {
+            Thread.currentThread().interrupt();
+            throw new IOException("Interrupted while fetching OCSP from " + urlString, e);
+        }
 
-            int responseCode = httpConnection.getResponseCode();
-            if (responseCode == HttpURLConnection.HTTP_MOVED_TEMP ||
-                responseCode == HttpURLConnection.HTTP_MOVED_PERM ||
-                responseCode == HttpURLConnection.HTTP_SEE_OTHER)
+        int responseCode = httpResponse.statusCode();
+        if (responseCode == 301 || responseCode == 302 || responseCode == 303)
+        {
+            String location = httpResponse.headers().firstValue("Location").orElse(null);
+            if (SigUtils.shouldFollowRedirect(urlString, location))
             {
-                String location = httpConnection.getHeaderField("Location");
-                if (urlString.startsWith("http://") &&
-                    location.startsWith("https://") &&
-                    urlString.substring(7).equals(location.substring(8)))
-                {
-                    // redirection from http:// to https://
-                    // change this code if you want to be more flexible (but think about security!)
-                    LOG.info("redirection to " + location + " followed");
-                    return performRequest(location);
-                }
-                else
-                {
-                    LOG.info("redirection to " + location + " ignored");
-                }
+                // same-protocol (HttpURLConnection default) or narrow http→https
+                // change this code if you want to be more flexible (but think about security!)
+                LOG.info("redirection to " + location + " followed");
+                httpResponse.body().close();
+                return performRequest(location);
             }
-            if (responseCode != HttpURLConnection.HTTP_OK)
+            else
             {
-                throw new IOException("OCSP: Could not access url, ResponseCode "
-                        + httpConnection.getResponseCode() + ": "
-                        + httpConnection.getResponseMessage());
-            }
-            // Get response
-            try (InputStream in = (InputStream) httpConnection.getContent())
-            {
-                return new OCSPResp(in);
+                LOG.info("redirection to " + location + " ignored");
             }
         }
-        finally
+        if (responseCode != 200)
         {
-            httpConnection.disconnect();
+            httpResponse.body().close();
+            throw new IOException("OCSP: Could not access url, ResponseCode " + responseCode);
+        }
+        // Get response
+        try (InputStream in = httpResponse.body())
+        {
+            return new OCSPResp(in);
         }
     }
 

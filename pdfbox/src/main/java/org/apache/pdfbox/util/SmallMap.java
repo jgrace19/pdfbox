@@ -285,7 +285,7 @@ public class SmallMap<K, V> implements Map<K, V>
     {
         if (isEmpty())
         {
-            return Collections.emptySet();
+            return Set.of();
         }
         
         Set<K> keys = new LinkedHashSet<>(mapArr.length >> 1);
@@ -309,7 +309,7 @@ public class SmallMap<K, V> implements Map<K, V>
     {
         if (isEmpty())
         {
-            return Collections.emptySet();
+            return Set.of();
         }
         
         List<V> values = new ArrayList<>(mapArr.length >> 1);
@@ -381,7 +381,7 @@ public class SmallMap<K, V> implements Map<K, V>
     {
         if (isEmpty())
         {
-            return Collections.emptySet();
+            return Set.of();
         }
         
         Set<java.util.Map.Entry<K, V>> entries = new LinkedHashSet<>(mapArr.length >> 1);

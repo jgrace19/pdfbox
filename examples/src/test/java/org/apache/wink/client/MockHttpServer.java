@@ -31,7 +31,6 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.SocketException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -526,7 +525,7 @@ public class MockHttpServer extends Thread {
 
     public void setMockHttpServerResponses(MockHttpServerResponse... responses) {
         mockHttpServerResponses.clear();
-        mockHttpServerResponses.addAll(Arrays.asList(responses));
+        mockHttpServerResponses.addAll(List.of(responses));
     }
 
     public List<MockHttpServerResponse> getMockHttpServerResponses() {

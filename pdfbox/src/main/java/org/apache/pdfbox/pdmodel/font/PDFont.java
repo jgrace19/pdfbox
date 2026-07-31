@@ -20,7 +20,6 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -530,7 +529,7 @@ public abstract class PDFont implements COSObjectable, PDFontLike
             }
             else
             {
-                widths = Collections.emptyList();
+                widths = List.of();
             }
         }
         return widths;
