@@ -24,6 +24,7 @@ package org.apache.pdfbox.preflight;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -51,12 +52,14 @@ class TestIsartorBavaria
 {
     private static final String FILTER_FILE = "isartor.filter";
     private static final String SKIP_BAVARIA = "skip-bavaria";
+    private static final String SKIP_ISARTOR = "skip-isartor";
     private static FileOutputStream isartorResultFile;
 
     public static Collection<Object[]> initializeParameters() throws IOException
     {
         String filter = System.getProperty(FILTER_FILE);
         String skipBavaria = System.getProperty(SKIP_BAVARIA);
+        String skipIsartor = System.getProperty(SKIP_ISARTOR);
 
         // load expected errors
         File f = new File("src/test/resources/expected_errors.txt");
@@ -84,6 +87,10 @@ class TestIsartorBavaria
                     data.add(new Object[] { pdfFile, errorSet } );
                 }
             }
+        }
+        else if ("true".equals(skipIsartor))
+        {
+            System.out.println("Isartor tests are skipped via -Dskip-isartor=true");
         }
         else
         {
@@ -121,6 +128,11 @@ class TestIsartorBavaria
         {
             System.out.println("Bavaria tests are skipped. You can enable them in Maven with -Dskip-bavaria=false");
             System.out.println("About the tests: http://www.pdflib.com/knowledge-base/pdfa/validation-report/");
+        }
+        if (data.isEmpty())
+        {
+            // @ParameterizedTest requires at least one argument set; validate() will skip.
+            data.add(new Object[] { null, null });
         }
         return data;
     }
@@ -161,6 +173,7 @@ class TestIsartorBavaria
     @MethodSource("initializeParameters")
     void validate(File file, Set<String> expectedErrorSet) throws Exception
     {
+        assumeTrue(file != null, "No Isartor/Bavaria dataset available");
         ValidationResult result = PreflightParser.validate(file);
         if (result != null)
         {
