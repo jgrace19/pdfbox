@@ -138,3 +138,52 @@ tracker, pull request, comment, or external service.
 - Avoid introducing new runtime dependencies unless necessary.
   Security-sensitive or cryptographic dependencies require maintainer review.
 - For questions, use the [Users Mailing List](https://pdfbox.apache.org/mailinglists.html).
+
+## Cursor Cloud specific instructions
+
+Durable, non-obvious notes for working in the Cursor Cloud VM. Standard build
+commands are already covered under **Building** above; this section only calls
+out environment gotchas.
+
+### Toolchain
+
+- **Java 21** is installed (`java -version`). `trunk` requires Java 11+, so this
+  is fine; the build targets `maven.compiler.release=11`.
+- **Maven must be 3.9+.** The Apache parent POM (`org.apache:apache:39`) enforces
+  `[3.9,)` via the maven-enforcer-plugin. The distro package (`apt` Maven 3.8.7)
+  is **too old** and fails the build with a `RequireMavenVersion` error. A Maven
+  3.9.x is installed under `/opt/maven` and wired up as the default `mvn` via
+  `update-alternatives`; run `mvn -version` to confirm you are on 3.9+.
+
+### Network / egress
+
+- Egress is restricted to **Maven Central only** (`repo.maven.apache.org`).
+  Apache mirror hosts (`dlcdn.apache.org`, `archive.apache.org`,
+  `downloads.apache.org`) are blocked. Fetch tooling (including Maven itself)
+  from Maven Central coordinates rather than the mirrors.
+- The `pdfbox` module's test phase (`generate-test-resources`) downloads many
+  external sample PDFs/fonts from `issues.apache.org` and `moji.or.jp`, which
+  are **not reachable** here. As a result, a full `mvn install` / `mvn test`
+  that includes the `pdfbox` module will fail at the download step. Workarounds:
+  - Build without tests: `mvn clean install -DskipTests` (this also skips the
+    external downloads, checkstyle, and jacoco, since they are gated on
+    `skipTests`).
+  - Run tests only for self-contained modules, e.g. `mvn -pl io,xmpbox test`
+    (these pass fully offline and also run checkstyle).
+
+### Running the application
+
+- The user-facing app is the PDFBox command-line tool. After a build, the
+  standalone shaded jar is `app/target/pdfbox-app-<version>.jar` (main class
+  `org.apache.pdfbox.tools.PDFBox`). Run it with `java -jar <jar> <subcommand>`,
+  e.g. `fromtext`, `export:text`, `render`, `merge`, `split`, `encrypt`.
+- The `debug` subcommand (Swing PDF debugger GUI) is only registered when the
+  JVM is **not** headless, so it will not appear in `--help` output in a
+  headless session.
+
+### Lint / test / build quick reference
+
+- Lint: checkstyle runs automatically in the `validate` phase during any test
+  build (it is skipped when `-DskipTests` is set).
+- Test: `mvn -pl io,xmpbox test` for a fast, offline-safe suite.
+- Build: `mvn clean install -DskipTests` for the full multi-module build + app jar.
