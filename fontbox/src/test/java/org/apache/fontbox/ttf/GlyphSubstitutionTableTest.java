@@ -26,11 +26,11 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.Map;
 
 import org.apache.fontbox.ttf.model.GsubData;
@@ -45,7 +45,7 @@ class GlyphSubstitutionTableTest
 
     static final int DATA_POSITION_FOR_GSUB_TABLE = 120544;
 
-    private static final Collection<String> EXPECTED_FEATURE_NAMES = Arrays.asList("abvs", "akhn",
+    private static final Collection<String> EXPECTED_FEATURE_NAMES = Set.of("abvs", "akhn",
             "blwf", "blws", "half", "haln", "init", "nukt", "pres", "pstf", "rphf", "vatu");
 
     @Test
@@ -58,7 +58,7 @@ class GlyphSubstitutionTableTest
         {
             rarbds.seek(DATA_POSITION_FOR_GSUB_TABLE);
             
-            GlyphSubstitutionTable testClass = new GlyphSubstitutionTable();
+            var testClass = new GlyphSubstitutionTable();
             
             // when
             testClass.read(null, rarbds);
@@ -90,7 +90,7 @@ class GlyphSubstitutionTableTest
     private Map<List<Integer>, Integer> getExpectedGsubTableRawData(String pathToResource)
             throws IOException
     {
-        Map<List<Integer>, Integer> gsubData = new HashMap<>();
+        var gsubData = new HashMap<List<Integer>, Integer>();
 
         try (BufferedReader br = new BufferedReader(
              new InputStreamReader(
@@ -105,7 +105,7 @@ class GlyphSubstitutionTableTest
                     break;
                 }
 
-                if (line.trim().isEmpty())
+                if (line.isBlank())
                 {
                     continue;
                 }

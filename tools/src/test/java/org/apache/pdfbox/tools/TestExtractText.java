@@ -190,7 +190,7 @@ class TestExtractText
                 "export:text", "-i", TESTFILE2, "-encoding", "UTF-8", //
                 "-addFileName", "-o", path.toString() });
 
-        String result = new String(Files.readAllBytes(path), "UTF-8");
+        String result = Files.readString(path);
         assertFalse(result.contains("PDF1"));
         assertFalse(result.contains("PDF2"));
         assertFalse(result.contains("PDF file: " + filename1));
@@ -227,7 +227,7 @@ class TestExtractText
                 "export:text", "-i", TESTFILE2, "-encoding", "UTF-8",
                 "-addFileName", "-o", path.toString(), "-append" });
 
-        String result = new String(Files.readAllBytes(path), "UTF-8");
+        String result = Files.readString(path);
         assertTrue(result.contains("PDF1"));
         assertTrue(result.contains("PDF2"));
         assertTrue(result.contains("PDF file: " + filename1));
@@ -262,7 +262,7 @@ class TestExtractText
         PDFBox.main(new String[] { "export:text", "-rotationMagic", "-i", TESTFILE3,
             "-o", path.toString() });
 
-        String result = new String(Files.readAllBytes(path), "UTF-8");
+        String result = Files.readString(path);
         assertTrue(result.contains("Horizontal Text"));
         assertTrue(result.contains("Vertical Text"));
     }

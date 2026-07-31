@@ -255,7 +255,7 @@ public final class PDInlineImage implements PDImage
         {
             return ((COSArray) filters).toCOSNameStringList();
         }
-        return Collections.emptyList();
+        return List.of();
     }
 
     /**

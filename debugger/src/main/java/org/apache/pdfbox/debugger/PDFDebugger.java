@@ -34,7 +34,6 @@ import java.awt.event.KeyEvent;
 import java.awt.event.WindowEvent;
 import java.awt.print.PrinterException;
 import java.awt.print.PrinterJob;
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -44,8 +43,6 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Properties;
 import java.util.Set;
@@ -168,11 +165,11 @@ public class PDFDebugger extends JFrame implements Callable<Integer>, HyperlinkL
 {
     private static Log LOG; // needs late initialization
 
-    private static final Set<COSName> SPECIALCOLORSPACES = new HashSet<>(
-            Arrays.asList(COSName.INDEXED, COSName.SEPARATION, COSName.DEVICEN));
+    private static final Set<COSName> SPECIALCOLORSPACES = Set.of(
+            COSName.INDEXED, COSName.SEPARATION, COSName.DEVICEN);
 
-    private static final Set<COSName> OTHERCOLORSPACES = new HashSet<>(
-            Arrays.asList(COSName.ICCBASED, COSName.PATTERN, COSName.CALGRAY, COSName.CALRGB, COSName.LAB));
+    private static final Set<COSName> OTHERCOLORSPACES = Set.of(
+            COSName.ICCBASED, COSName.PATTERN, COSName.CALGRAY, COSName.CALRGB, COSName.LAB);
 
     private static final FileFilter PDF_FILTER = new FileNameExtensionFilter("PDF Files (*.pdf)", "pdf", "PDF");
 
@@ -1254,7 +1251,7 @@ public class PDFDebugger extends JFrame implements Callable<Integer>, HyperlinkL
                 COSStream stream = (COSStream) selectedNode;
                 try (InputStream in = stream.createInputStream())
                 {
-                    return new String(IOUtils.toByteArray(in));
+                    return new String(in.readAllBytes());
                 }
             }
             catch (IOException ex)
@@ -1678,10 +1675,9 @@ public class PDFDebugger extends JFrame implements Callable<Integer>, HyperlinkL
                 URL url = he.getURL();
                 try (InputStream stream = url.openStream())
                 {
-                    ByteArrayOutputStream baos = new ByteArrayOutputStream();
-                    IOUtils.copy(stream,baos);
                     JEditorPane editor
-                            = new JEditorPane("text/plain", baos.toString(StandardCharsets.UTF_8.name()));
+                            = new JEditorPane("text/plain",
+                                    new String(stream.readAllBytes(), StandardCharsets.UTF_8));
                     editor.setEditable(false);
                     editor.setBackground(Color.WHITE);
                     editor.setCaretPosition(0);

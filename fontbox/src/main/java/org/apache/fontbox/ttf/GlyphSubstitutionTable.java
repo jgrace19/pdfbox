@@ -717,7 +717,7 @@ public class GlyphSubstitutionTable extends TTFTable
 
     private Collection<LangSysTable> getLangSysTables(String scriptTag)
     {
-        Collection<LangSysTable> result = Collections.emptyList();
+        Collection<LangSysTable> result = List.of();
         ScriptTable scriptTable = scriptList.get(scriptTag);
         if (scriptTable != null)
         {
@@ -752,7 +752,7 @@ public class GlyphSubstitutionTable extends TTFTable
     {
         if (langSysTables.isEmpty())
         {
-            return Collections.emptyList();
+            return List.of();
         }
         List<FeatureRecord> result = new ArrayList<>();
         langSysTables.forEach(langSysTable ->

@@ -18,7 +18,6 @@
 package org.apache.fontbox.ttf.gsub;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -46,7 +45,7 @@ public class GsubWorkerForLatin implements GsubWorker
      * This sequence is very important. This has been taken from <a href=
      * "https://docs.microsoft.com/en-us/typography/script-development/standard">https://docs.microsoft.com/en-us/typography/script-development/standard</a>
      */
-    private static final List<String> FEATURES_IN_ORDER = Arrays.asList("ccmp", "liga", "clig");
+    private static final List<String> FEATURES_IN_ORDER = List.of("ccmp", "liga", "clig");
 
     private final GsubData gsubData;
 

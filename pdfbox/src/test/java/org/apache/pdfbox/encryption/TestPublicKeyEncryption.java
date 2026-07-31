@@ -29,8 +29,8 @@ import java.security.NoSuchAlgorithmException;
 import java.security.cert.CertificateException;
 import java.security.cert.CertificateFactory;
 import java.security.cert.X509Certificate;
-import java.util.Arrays;
 import java.util.Collection;
+import java.util.List;
 
 import javax.crypto.Cipher;
 
@@ -89,7 +89,7 @@ class TestPublicKeyEncryption
      */
     public static Collection<Integer> keyLengths()
     {
-        return Arrays.asList(40, 128, 256);
+        return List.of(40, 128, 256);
     }
 
     @BeforeAll

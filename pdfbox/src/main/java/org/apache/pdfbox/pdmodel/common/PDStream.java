@@ -206,7 +206,7 @@ public class PDStream implements COSObjectable
     {
         if (stopFilters == null)
         {
-            stopFilters = Collections.emptyList();
+            stopFilters = List.of();
         }
         InputStream is = stream.createRawInputStream();
         List<Filter> someFilters = new ArrayList<>();
@@ -255,7 +255,7 @@ public class PDStream implements COSObjectable
         {
             return (List<COSName>)((COSArray) filters).toList();
         }
-        return Collections.emptyList();
+        return List.of();
     }
 
     /**
@@ -376,7 +376,7 @@ public class PDStream implements COSObjectable
         {
             return ((COSArray) filters).toCOSNameStringList();
         }
-        return Collections.emptyList();
+        return List.of();
     }
 
     /**
@@ -408,9 +408,9 @@ public class PDStream implements COSObjectable
      */
     public byte[] toByteArray() throws IOException
     {
-        try (InputStream is = createInputStream())
+        try (var is = createInputStream())
         {
-            return IOUtils.toByteArray(is);
+            return is.readAllBytes();
         }
     }
     

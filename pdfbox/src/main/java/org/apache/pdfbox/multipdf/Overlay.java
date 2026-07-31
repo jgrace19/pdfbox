@@ -370,7 +370,7 @@ public class Overlay implements Closeable
     {
         if (contents == null)
         {
-            return Collections.emptyList();
+            return List.of();
         }
         if (contents instanceof COSStream)
         {

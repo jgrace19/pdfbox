@@ -82,7 +82,7 @@ class TestHelloWorld
         try (PDDocument doc = Loader.loadPDF(new File(outputFile)))
         {
             PDFTextStripper stripper = new PDFTextStripper();
-            String extractedText = stripper.getText(doc).trim();
+            String extractedText = stripper.getText(doc).strip();
             Assertions.assertEquals(message, extractedText);
         }
     }

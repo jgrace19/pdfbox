@@ -78,7 +78,7 @@ class TestIsartorBavaria
                 if (filter == null || fn.contains(filter))
                 {
                     String path = props.getProperty(fn);
-                    String error = new StringTokenizer(path, "//").nextToken().trim();
+                    String error = new StringTokenizer(path, "//").nextToken().strip();
                     String[] errTab = error.split(",");
                     Set<String> errorSet = new HashSet<>(Arrays.asList(errTab));
                     data.add(new Object[] { pdfFile, errorSet } );
@@ -105,7 +105,7 @@ class TestIsartorBavaria
                         Set<String> errorSet = new HashSet<>();
                         if (!path.isEmpty())
                         {
-                            String error = new StringTokenizer(path, "//").nextToken().trim();
+                            String error = new StringTokenizer(path, "//").nextToken().strip();
                             errorSet.addAll(Arrays.asList(error.split(",")));
                         }
                         data.add(new Object[] { pdfFile, errorSet } );
@@ -239,7 +239,7 @@ class TestIsartorBavaria
                         message.append(errMsg);
                     }
                     fail(String.format("%s : Invalid error code returned. Expected %s, found [%s]",
-                            file.getName(), expectedErrorSet, message.toString().trim()));
+                            file.getName(), expectedErrorSet, message.toString().strip()));
                 }
                 // if each of the expected errors are found, we consider test valid
             }

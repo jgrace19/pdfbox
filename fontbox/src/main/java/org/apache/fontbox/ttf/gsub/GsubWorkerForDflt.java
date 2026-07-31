@@ -18,7 +18,6 @@
 package org.apache.fontbox.ttf.gsub;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -64,7 +63,7 @@ public class GsubWorkerForDflt implements GsubWorker
      * Note: This feature list focuses on common GSUB (substitution) features.
      * GPOS features like 'kern', 'mark', 'mkmk' are handled separately.
      */
-    private static final List<String> FEATURES_IN_ORDER = Arrays.asList("ccmp", "liga", "clig", "calt");
+    private static final List<String> FEATURES_IN_ORDER = List.of("ccmp", "liga", "clig", "calt");
 
     private final GsubData gsubData;
 

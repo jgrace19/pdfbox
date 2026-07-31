@@ -40,7 +40,7 @@ final class SCNToolTip extends ColorToolTip
      */
     SCNToolTip(PDResources resources, String colorSpaceName, String rowText)
     {
-        createMarkUp(resources, colorSpaceName.substring(1).trim(), rowText);
+        createMarkUp(resources, colorSpaceName.substring(1).strip(), rowText);
     }
 
     private void createMarkUp(PDResources resources, String colorSpaceName, String rowText)

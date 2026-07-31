@@ -22,7 +22,6 @@ import java.io.InputStream;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
-import org.apache.pdfbox.io.IOUtils;
 import org.apache.pdfbox.io.RandomAccessRead;
 import org.apache.pdfbox.io.RandomAccessReadBuffer;
 
@@ -73,7 +72,7 @@ class RandomAccessReadDataStream extends TTFDataStream
      */
     RandomAccessReadDataStream(InputStream inputStream) throws IOException
     {
-        data = IOUtils.toByteArray(inputStream);
+        data = inputStream.readAllBytes();
         length = data.length;
     }
 
@@ -190,7 +189,7 @@ class RandomAccessReadDataStream extends TTFDataStream
     {
         try
         {
-            RandomAccessReadBuffer buffer = new RandomAccessReadBuffer(data);
+            var buffer = new RandomAccessReadBuffer(data);
             return buffer.createView(currentPosition, length);
         }
         catch (IOException e)

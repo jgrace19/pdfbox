@@ -16,7 +16,6 @@
  */
 package org.apache.pdfbox.pdmodel.documentinterchange.logicalstructure;
 
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
@@ -769,7 +768,7 @@ public class PDStructureElement extends PDStructureNode
         {
             return root.getRoleMap();
         }
-        return Collections.emptyMap();
+        return Map.of();
     }
 
 }

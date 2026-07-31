@@ -29,9 +29,9 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.Hashtable;
+import java.util.List;
 import javax.imageio.ImageIO;
 
 import org.apache.pdfbox.cos.COSName;
@@ -314,7 +314,7 @@ class PNGConverterTest
         state.gAMA = validChunk;
         assertTrue(PNGConverter.checkConverterState(state));
 
-        state.IDATs = Arrays.asList(validChunk, invalidChunk);
+        state.IDATs = List.of(validChunk, invalidChunk);
         assertFalse(PNGConverter.checkConverterState(state));
     }
 

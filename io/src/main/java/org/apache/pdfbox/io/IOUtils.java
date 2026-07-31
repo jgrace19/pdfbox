@@ -19,15 +19,10 @@
 
 package org.apache.pdfbox.io;
 
-import static java.lang.invoke.MethodHandles.constant;
-import static java.lang.invoke.MethodHandles.dropArguments;
-import static java.lang.invoke.MethodHandles.filterReturnValue;
-import static java.lang.invoke.MethodHandles.guardWithTest;
 import static java.lang.invoke.MethodHandles.lookup;
 import static java.lang.invoke.MethodType.methodType;
 import static java.util.Objects.nonNull;
 
-import java.io.ByteArrayOutputStream;
 import java.io.Closeable;
 import java.io.File;
 import java.io.IOException;
@@ -37,7 +32,6 @@ import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles.Lookup;
 
 import java.lang.reflect.Field;
-import java.lang.reflect.Method;
 import java.nio.ByteBuffer;
 import java.nio.file.FileSystems;
 import java.nio.file.Files;
@@ -53,7 +47,6 @@ import java.nio.file.attribute.UserPrincipal;
 import java.security.AccessController;
 import java.security.PrivilegedAction;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -118,9 +111,7 @@ public final class IOUtils
      */
     public static byte[] toByteArray(InputStream in) throws IOException
     {
-        ByteArrayOutputStream baout = new ByteArrayOutputStream();
-        copy(in, baout);
-        return baout.toByteArray();
+        return in.readAllBytes();
     }
 
     /**
@@ -132,15 +123,7 @@ public final class IOUtils
      */
     public static long copy(InputStream input, OutputStream output) throws IOException
     {
-        byte[] buffer = new byte[4096];
-        long count = 0;
-        int n = 0;
-        while (-1 != (n = input.read(buffer)))
-        {
-            output.write(buffer, 0, n);
-            count += n;
-        }
-        return count;
+        return input.transferTo(output);
     }
 
     /**
@@ -255,55 +238,17 @@ public final class IOUtils
         final Lookup lookup = lookup();
         try
         {
-            try
-            {
-                // *** sun.misc.Unsafe unmapping (Java 9+) ***
-                final Class<?> unsafeClass = Class.forName("sun.misc.Unsafe");
-                // first check if Unsafe has the right method, otherwise we can give up
-                // without doing any security critical stuff:
-                final MethodHandle unmapper = lookup.findVirtual(unsafeClass, "invokeCleaner",
-                        methodType(void.class, ByteBuffer.class));
-                // fetch the unsafe instance and bind it to the virtual MH:
-                final Field f = unsafeClass.getDeclaredField("theUnsafe");
-                f.setAccessible(true);
-                final Object theUnsafe = f.get(null);
-                return newBufferCleaner(ByteBuffer.class, unmapper.bindTo(theUnsafe));
-            }
-            catch (SecurityException se)
-            {
-                // rethrow to report errors correctly (we need to catch it here, as we also catch RuntimeException
-                // below!):
-                throw se;
-            }
-            catch (ReflectiveOperationException | RuntimeException e)
-            {
-                // *** sun.misc.Cleaner unmapping (Java 8) ***
-                final Class<?> directBufferClass = Class.forName("java.nio.DirectByteBuffer");
-
-                final Method m = directBufferClass.getMethod("cleaner");
-                m.setAccessible(true);
-                final MethodHandle directBufferCleanerMethod = lookup.unreflect(m);
-                final Class<?> cleanerClass = directBufferCleanerMethod.type().returnType();
-
-                /*
-                 * "Compile" a MH that basically is equivalent to the following code: void unmapper(ByteBuffer
-                 * byteBuffer) { sun.misc.Cleaner cleaner = ((java.nio.DirectByteBuffer) byteBuffer).cleaner(); if
-                 * (Objects.nonNull(cleaner)) { cleaner.clean(); } else { noop(cleaner); // the noop is needed because
-                 * MethodHandles#guardWithTest always needs ELSE } }
-                 */
-                final MethodHandle cleanMethod = lookup.findVirtual(cleanerClass, "clean",
-                        methodType(void.class));
-                final MethodHandle nonNullTest = lookup
-                        .findStatic(Objects.class, "nonNull",
-                                methodType(boolean.class, Object.class))
-                        .asType(methodType(boolean.class, cleanerClass));
-                final MethodHandle noop = dropArguments(
-                        constant(Void.class, null).asType(methodType(void.class)), 0, cleanerClass);
-                final MethodHandle unmapper = filterReturnValue(directBufferCleanerMethod,
-                        guardWithTest(nonNullTest, cleanMethod, noop))
-                                .asType(methodType(void.class, ByteBuffer.class));
-                return newBufferCleaner(directBufferClass, unmapper);
-            }
+            // *** sun.misc.Unsafe unmapping (Java 9+) ***
+            final Class<?> unsafeClass = Class.forName("sun.misc.Unsafe");
+            // first check if Unsafe has the right method, otherwise we can give up
+            // without doing any security critical stuff:
+            final MethodHandle unmapper = lookup.findVirtual(unsafeClass, "invokeCleaner",
+                    methodType(void.class, ByteBuffer.class));
+            // fetch the unsafe instance and bind it to the virtual MH:
+            final Field f = unsafeClass.getDeclaredField("theUnsafe");
+            f.setAccessible(true);
+            final Object theUnsafe = f.get(null);
+            return newBufferCleaner(ByteBuffer.class, unmapper.bindTo(theUnsafe));
         }
         catch (SecurityException se)
         {
@@ -537,7 +482,7 @@ public final class IOUtils
 
             UserPrincipal owner = aclView.getOwner();
 
-            Set<AclEntryPermission> aclPermissions = new HashSet<>(Arrays.asList(
+            Set<AclEntryPermission> aclPermissions = new HashSet<>(Set.of(
                 AclEntryPermission.READ_DATA,
                 AclEntryPermission.WRITE_DATA,
                 AclEntryPermission.APPEND_DATA,

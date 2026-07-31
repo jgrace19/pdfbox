@@ -600,7 +600,7 @@ public abstract class SecurityHandler<TPOLICY extends ProtectionPolicy>
         byte[] rawData;
         try (InputStream is = stream.createRawInputStream())
         {
-            rawData = IOUtils.toByteArray(is);
+            rawData = is.readAllBytes();
         }
         ByteArrayInputStream encryptedStream = new ByteArrayInputStream(rawData);
         try (OutputStream output = stream.createRawOutputStream())

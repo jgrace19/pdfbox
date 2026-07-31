@@ -21,7 +21,6 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -527,7 +526,7 @@ public class PDFMergerUtility
 
         PDDocumentInformation destInfo = destination.getDocumentInformation();
         PDDocumentInformation srcInfo = source.getDocumentInformation();
-        mergeInto(srcInfo.getCOSObject(), destInfo.getCOSObject(), cloner, Collections.emptySet());
+        mergeInto(srcInfo.getCOSObject(), destInfo.getCOSObject(), cloner, Set.of());
 
         // use the highest version number for the resulting pdf
         float destVersion = destination.getVersion();
@@ -690,7 +689,8 @@ public class PDFMergerUtility
             {
                 PDStream newStream = new PDStream(destination, srcMetadata.createInputStream(), (COSName) null);                
                 mergeInto(srcMetadata, newStream.getCOSObject(), cloner,
-                        new HashSet<>(Arrays.asList(COSName.FILTER, COSName.LENGTH)));                
+                        Set.of(COSName.FILTER, COSName.LENGTH));                
+
                 destCatalog.getCOSObject().setItem(COSName.METADATA, newStream);
             }
             catch (IOException ex)
@@ -911,7 +911,7 @@ public class PDFMergerUtility
             destCatalog.setViewerPreferences(destViewerPreferences);
         }
         mergeInto(srcViewerPreferences.getCOSObject(), destViewerPreferences.getCOSObject(), cloner,
-                  Collections.emptySet());
+                  Set.of());
 
         // check the booleans - set to true if one is set and true
         if (srcViewerPreferences.hideToolbar() || destViewerPreferences.hideToolbar())

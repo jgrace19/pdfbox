@@ -24,7 +24,6 @@ import java.util.List;
 import javax.xml.transform.TransformerException;
 import org.apache.pdfbox.examples.pdmodel.CreatePDFA;
 import org.apache.pdfbox.examples.util.PDFMergerExample;
-import org.apache.pdfbox.io.IOUtils;
 import org.apache.pdfbox.io.RandomAccessRead;
 import org.apache.pdfbox.io.RandomAccessReadBufferedFile;
 import org.apache.pdfbox.preflight.ValidationResult;
@@ -65,7 +64,7 @@ class MergePDFATest
         InputStream is = new PDFMergerExample().merge(sources);
         try (FileOutputStream os = new FileOutputStream(pdfaMergedFilename))
         {
-            IOUtils.copy(is, os);
+            is.transferTo(os);
         }
         sources.get(0).close();
         sources.get(1).close();

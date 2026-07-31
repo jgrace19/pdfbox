@@ -19,10 +19,8 @@ package org.apache.fontbox.ttf.gsub;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 
@@ -34,14 +32,14 @@ class CompoundCharacterTokenizerTest
 
         // given
         CompoundCharacterTokenizer tokenizer = new CompoundCharacterTokenizer(
-                new HashSet<>(Arrays.asList(new String[] { "_84_93_", "_104_82_", "_104_87_" })));
+                Set.of("_84_93_", "_104_82_", "_104_87_"));
         String text = "_84_112_93_104_82_61_96_102_93_104_87_110_";
 
         // when
         List<String> tokens = tokenizer.tokenize(text);
 
         // then
-        assertEquals(Arrays.asList("_84_112_93", "_104_82_", "_61_96_102_93", "_104_87_", "_110_"),
+        assertEquals(List.of("_84_112_93", "_104_82_", "_61_96_102_93", "_104_87_", "_110_"),
                 tokens);
     }
 
@@ -51,14 +49,14 @@ class CompoundCharacterTokenizerTest
 
         // given
         CompoundCharacterTokenizer tokenizer = new CompoundCharacterTokenizer(
-                new HashSet<>(Arrays.asList(new String[] { "_67_112_96_", "_74_112_76_" })));
+                Set.of("_67_112_96_", "_74_112_76_"));
         String text = "_67_112_96_103_93_108_93_";
 
         // when
         List<String> tokens = tokenizer.tokenize(text);
 
         // then
-        assertEquals(Arrays.asList("_67_112_96_", "_103_93_108_93_"), tokens);
+        assertEquals(List.of("_67_112_96_", "_103_93_108_93_"), tokens);
     }
 
     @Test
@@ -67,14 +65,14 @@ class CompoundCharacterTokenizerTest
 
         // given
         CompoundCharacterTokenizer tokenizer = new CompoundCharacterTokenizer(
-                new HashSet<>(Arrays.asList(new String[] { "_67_112_96_", "_74_112_76_" })));
+                Set.of("_67_112_96_", "_74_112_76_"));
         String text = "_94_67_112_96_112_91_103_";
 
         // when
         List<String> tokens = tokenizer.tokenize(text);
 
         // then
-        assertEquals(Arrays.asList("_94", "_67_112_96_", "_112_91_103_"), tokens);
+        assertEquals(List.of("_94", "_67_112_96_", "_112_91_103_"), tokens);
     }
 
     @Test
@@ -83,14 +81,14 @@ class CompoundCharacterTokenizerTest
 
         // given
         CompoundCharacterTokenizer tokenizer = new CompoundCharacterTokenizer(
-                new HashSet<>(Arrays.asList(new String[] { "_67_112_", "_76_112_" })));
+                Set.of("_67_112_", "_76_112_"));
         String text = "_94_167_112_91_103_";
 
         // when
         List<String> tokens = tokenizer.tokenize(text);
 
         // then
-        assertEquals(Arrays.asList("_94_167_112_91_103_"), tokens);
+        assertEquals(List.of("_94_167_112_91_103_"), tokens);
     }
     
     @Test
@@ -99,14 +97,14 @@ class CompoundCharacterTokenizerTest
 
         // given
         CompoundCharacterTokenizer tokenizer = new CompoundCharacterTokenizer(
-                new HashSet<>(Arrays.asList("_100_", "_101_", "_102_", "_103_", "_104_")));
+                Set.of("_100_", "_101_", "_102_", "_103_", "_104_"));
         String text = "_100_101_102_103_104_";
 
         // when
         List<String> tokens = tokenizer.tokenize(text);
 
         // then
-        assertEquals(Arrays.asList("_100_", "_101_", "_102_", "_103_", "_104_"), tokens);
+        assertEquals(List.of("_100_", "_101_", "_102_", "_103_", "_104_"), tokens);
     }
 
     @Test
@@ -115,14 +113,14 @@ class CompoundCharacterTokenizerTest
 
         // given
         CompoundCharacterTokenizer tokenizer = new CompoundCharacterTokenizer(
-                new HashSet<>(Arrays.asList("_100_101_", "_102_", "_103_104_")));
+                Set.of("_100_101_", "_102_", "_103_104_"));
         String text = "_100_101_102_103_104_";
 
         // when
         List<String> tokens = tokenizer.tokenize(text);
 
         // then
-        assertEquals(Arrays.asList("_100_101_", "_102_", "_103_104_"), tokens);
+        assertEquals(List.of("_100_101_", "_102_", "_103_104_"), tokens);
     }
 
     @Test
@@ -130,29 +128,30 @@ class CompoundCharacterTokenizerTest
     {
         // given
         CompoundCharacterTokenizer tokenizer = new CompoundCharacterTokenizer(
-                new HashSet<>(Arrays.asList("_100_101_102_", "_101_102_", "_103_104_")));
+                Set.of("_100_101_102_", "_101_102_", "_103_104_"));
         String text = "_100_101_102_103_104_";
 
         // when
         List<String> tokens = tokenizer.tokenize(text);
 
         // then
-        assertEquals(Arrays.asList("_100_101_102_", "_103_104_"), tokens);
+        assertEquals(List.of("_100_101_102_", "_103_104_"), tokens);
     }
 
     @Test
     void testTokenize_happyPath_9()
     {
         // given
+        // duplicate entry collapses in a Set; same effective matcher set as before
         CompoundCharacterTokenizer tokenizer = new CompoundCharacterTokenizer(
-                new HashSet<>(Arrays.asList("_101_102_", "_101_102_")));
+                Set.of("_101_102_"));
         String text = "_100_101_102_103_104_";
 
         // when
         List<String> tokens = tokenizer.tokenize(text);
 
         // then
-        assertEquals(Arrays.asList("_100", "_101_102_", "_103_104_"), tokens);
+        assertEquals(List.of("_100", "_101_102_", "_103_104_"), tokens);
     }
 
     @Test
@@ -160,14 +159,14 @@ class CompoundCharacterTokenizerTest
     {
         // given
         CompoundCharacterTokenizer tokenizer = new CompoundCharacterTokenizer(
-                new HashSet<>(Arrays.asList("_201_", "_202_")));
+                Set.of("_201_", "_202_"));
         String text = "_100_101_102_103_104_";
 
         // when
         List<String> tokens = tokenizer.tokenize(text);
 
         // then
-        assertEquals(Collections.singletonList("_100_101_102_103_104_"), tokens);
+        assertEquals(List.of("_100_101_102_103_104_"), tokens);
     }
 
 }

@@ -23,7 +23,6 @@ import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.StringWriter;
@@ -68,7 +67,6 @@ import org.apache.pdfbox.cos.COSStream;
 import org.apache.pdfbox.cos.COSString;
 import org.apache.pdfbox.debugger.hexviewer.HexView;
 import org.apache.pdfbox.debugger.streampane.tooltip.ToolTipController;
-import org.apache.pdfbox.io.IOUtils;
 import org.apache.pdfbox.pdfparser.PDFStreamParser;
 import org.apache.pdfbox.pdmodel.PDResources;
 import org.apache.pdfbox.util.XMLUtil;
@@ -267,13 +265,19 @@ public class StreamPane implements ActionListener
         }
         synchronized (stream)
         {
-            InputStream is = stream.getStream(command);
-            if (is == null)
+            try (InputStream is = stream.getStream(command))
             {
-                JOptionPane.showMessageDialog(panel, command + " text not available (filter missing?)");
-                return;
+                if (is == null)
+                {
+                    JOptionPane.showMessageDialog(panel, command + " text not available (filter missing?)");
+                    return;
+                }
+                hexView.changeData(is.readAllBytes());
             }
-            hexView.changeData(IOUtils.toByteArray(is));
+            catch (IOException e)
+            {
+                LOG.error(e.getMessage(), e);
+            }
         }
     }
 
@@ -339,11 +343,9 @@ public class StreamPane implements ActionListener
 
         private String getStringOfStream(InputStream in, String encoding)
         {
-            ByteArrayOutputStream baos = new ByteArrayOutputStream();
             try
             {
-                IOUtils.copy(in, baos);
-                return baos.toString(encoding);
+                return new String(in.readAllBytes(), encoding);
             }
             catch (IOException e)
             {
@@ -417,7 +419,7 @@ public class StreamPane implements ActionListener
             PDFStreamParser parser;
             try
             {
-                parser = new PDFStreamParser(IOUtils.toByteArray(inputStream));
+                parser = new PDFStreamParser(inputStream.readAllBytes());
                 parser.parse().forEach(obj -> writeToken(obj, docu));
             }
             catch (IOException e)

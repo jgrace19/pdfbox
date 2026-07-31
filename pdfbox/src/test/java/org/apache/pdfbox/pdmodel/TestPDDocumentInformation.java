@@ -22,7 +22,6 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
-import java.util.Arrays;
 import java.util.List;
 
 import org.apache.pdfbox.Loader;
@@ -54,7 +53,7 @@ class TestPDDocumentInformation
            assertNull(info.getSubject(), "Wrong subject");
            assertNull(info.getTrapped(), "Wrong trapped");
 
-           List<String> expectedMetadataKeys = Arrays.asList("CreationDate", "Author", "Creator",
+           List<String> expectedMetadataKeys = List.of("CreationDate", "Author", "Creator",
                                                              "Producer", "ModDate", "Company",
                                                              "SourceModified", "Title");
            assertEquals(expectedMetadataKeys.size(), info.getMetadataKeys().size(),

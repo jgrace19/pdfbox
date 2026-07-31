@@ -159,7 +159,7 @@ class TestCreateSignature
 
     private static Collection<Boolean> signingTypes()
     {
-        return Arrays.asList(false, true);
+        return List.of(false, true);
     }
 
     @BeforeAll
@@ -653,7 +653,7 @@ class TestCreateSignature
     private String calculateDigestString(InputStream inputStream) throws NoSuchAlgorithmException, IOException
     {
         MessageDigest md = MessageDigest.getInstance("SHA-256");
-        return Hex.getString(md.digest(IOUtils.toByteArray(inputStream)));
+        return Hex.getString(md.digest(inputStream.readAllBytes()));
     }
 
     /**
@@ -984,7 +984,7 @@ class TestCreateSignature
                 COSStream certStream = (COSStream) sigCertArray.getObject(i);
                 try (InputStream is = certStream.createInputStream())
                 {
-                    sigCertHolderSetFromVRIArray.add(new X509CertificateHolder(IOUtils.toByteArray(is)));
+                    sigCertHolderSetFromVRIArray.add(new X509CertificateHolder(is.readAllBytes()));
                 }
             }
             for (X509CertificateHolder holder : certificateHolderSet)
@@ -1071,7 +1071,7 @@ class TestCreateSignature
                 X509CertificateHolder certHolder2;
                 try (InputStream is2 = certStream.createInputStream())
                 {
-                    certHolder2 = new X509CertificateHolder(IOUtils.toByteArray(is2));
+                    certHolder2 = new X509CertificateHolder(is2.readAllBytes());
                 }
                 
                 assertEquals(certHolder2, new X509CertificateHolder(crlIssuerCert.getEncoded()),
@@ -1115,7 +1115,7 @@ class TestCreateSignature
                 X509CertificateHolder certHolder2;
                 try (InputStream is2 = certStream.createInputStream())
                 {
-                    certHolder2 = new X509CertificateHolder(IOUtils.toByteArray(is2));
+                    certHolder2 = new X509CertificateHolder(is2.readAllBytes());
                 }
 
                 assertEquals(certHolder2, ocspCertHolder, "OCSP certificate is not in the VRI array");
@@ -1151,7 +1151,7 @@ class TestCreateSignature
             doc.setDocumentId(12345l);
             ExternalSigningSupport externalSigning = doc.saveIncrementalForExternalSigning(baos);
             // invoke external signature service
-            return IOUtils.toByteArray(externalSigning.getContent());
+            return externalSigning.getContent().readAllBytes();
         }
         finally
         {

@@ -76,13 +76,13 @@ class TestTextToPdf
             PDFTextStripper stripper = new PDFTextStripper();
             stripper.setStartPage(1);
             stripper.setEndPage(1);
-            assertEquals("First page", stripper.getText(doc).trim());
+            assertEquals("First page", stripper.getText(doc).strip());
             stripper.setStartPage(2);
             stripper.setEndPage(2);
-            assertEquals("Second page", stripper.getText(doc).trim());
+            assertEquals("Second page", stripper.getText(doc).strip());
             stripper.setStartPage(3);
             stripper.setEndPage(3);
-            assertEquals("Third page", stripper.getText(doc).trim());
+            assertEquals("Third page", stripper.getText(doc).strip());
         }
     }
 
@@ -185,10 +185,10 @@ class TestTextToPdf
             stripper.setParagraphStart("\n");
             stripper.setStartPage(1);
             stripper.setEndPage(1);
-            assertEquals(expectedPage1Text, stripper.getText(doc).trim());
+            assertEquals(expectedPage1Text, stripper.getText(doc).strip());
             stripper.setStartPage(2);
             stripper.setEndPage(2);
-            assertEquals(expectedPage2Text, stripper.getText(doc).trim());
+            assertEquals(expectedPage2Text, stripper.getText(doc).strip());
         }
     }
 
@@ -217,7 +217,7 @@ class TestTextToPdf
             PDFTextStripper stripper = new PDFTextStripper();
             stripper.setLineSeparator("\n");
             stripper.setParagraphStart("\n");
-            assertEquals(text, stripper.getText(doc).trim());
+            assertEquals(text, stripper.getText(doc).strip());
         }
     }
 }

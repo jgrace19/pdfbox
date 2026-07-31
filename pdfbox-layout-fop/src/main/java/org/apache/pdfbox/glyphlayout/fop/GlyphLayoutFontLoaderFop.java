@@ -33,7 +33,6 @@ import org.apache.fop.fonts.EncodingMode;
 import org.apache.fop.fonts.FontLoader;
 import org.apache.fop.fonts.FontUris;
 import org.apache.fop.fonts.MultiByteFont;
-import org.apache.pdfbox.io.IOUtils;
 
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.font.PDFont;
@@ -73,7 +72,7 @@ public class GlyphLayoutFontLoaderFop
         PDType0Font pdType0Font;
 
         // Copy font stream into memory to read it twice for creation of PDType0Font and aww.Font
-        try (ByteArrayInputStream bais = new ByteArrayInputStream(IOUtils.toByteArray(inputStream)))
+        try (var bais = new ByteArrayInputStream(inputStream.readAllBytes()))
         {
             pdType0Font = PDType0Font.load(pdDocument, bais, embedSubset);
             bais.reset();

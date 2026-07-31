@@ -82,7 +82,7 @@ public class PDOptionalContentMembershipDictionary extends PDPropertyList
             return list;
         }
 
-        return Collections.emptyList();
+        return List.of();
     }
 
     /**

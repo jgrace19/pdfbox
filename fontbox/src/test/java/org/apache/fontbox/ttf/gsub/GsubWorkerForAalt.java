@@ -18,7 +18,6 @@
 package org.apache.fontbox.ttf.gsub;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -41,7 +40,7 @@ public class GsubWorkerForAalt implements GsubWorker
 {
     private static final Log LOG = LogFactory.getLog(GsubWorkerForAalt.class);
 
-    private static final List<String> FEATURES_IN_ORDER = Arrays.asList("aalt");
+    private static final List<String> FEATURES_IN_ORDER = List.of("aalt");
 
     private final GsubData gsubData;
 

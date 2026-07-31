@@ -16,8 +16,6 @@
  */
 package org.apache.pdfbox.pdmodel.interactive.digitalsignature;
 
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
 import org.apache.pdfbox.cos.COSArray;
@@ -33,7 +31,7 @@ import org.apache.pdfbox.pdmodel.common.COSObjectable;
 public class PDSeedValue implements COSObjectable
 {
 
-    private static final List<String> allowedDigestNames = Arrays.asList(
+    private static final List<String> allowedDigestNames = List.of(
             COSName.DIGEST_SHA1.getName(), //
             COSName.DIGEST_SHA256.getName(), //
             COSName.DIGEST_SHA384.getName(), //
@@ -279,7 +277,7 @@ public class PDSeedValue implements COSObjectable
     public List<String> getSubFilter()
     {
         COSArray fields = dictionary.getCOSArray(COSName.SUB_FILTER);
-        return fields != null ? fields.toCOSNameStringList() : Collections.emptyList();
+        return fields != null ? fields.toCOSNameStringList() : List.of();
     }
 
     /**
@@ -305,7 +303,7 @@ public class PDSeedValue implements COSObjectable
     public List<String> getDigestMethod()
     {
         COSArray fields = dictionary.getCOSArray(COSName.DIGEST_METHOD);
-        return fields != null ? fields.toCOSNameStringList() : Collections.emptyList();
+        return fields != null ? fields.toCOSNameStringList() : List.of();
     }
 
     /**
@@ -377,7 +375,7 @@ public class PDSeedValue implements COSObjectable
     public List<String> getReasons()
     {
         COSArray fields = dictionary.getCOSArray(COSName.REASONS);
-        return fields != null ? fields.toCOSNameStringList() : Collections.emptyList();
+        return fields != null ? fields.toCOSNameStringList() : List.of();
     }
 
     /**
@@ -492,7 +490,7 @@ public class PDSeedValue implements COSObjectable
     public List<String> getLegalAttestation()
     {
         COSArray fields = dictionary.getCOSArray(COSName.LEGAL_ATTESTATION);
-        return fields != null ? fields.toCOSNameStringList() : Collections.emptyList();
+        return fields != null ? fields.toCOSNameStringList() : List.of();
     }
 
     /**

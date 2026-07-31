@@ -362,10 +362,10 @@ public class COSStream extends COSDictionary implements Closeable
      */
     public String toTextString()
     {
-        try (InputStream input = createInputStream())
+        try (var input = createInputStream())
         {
-            byte[] array = IOUtils.toByteArray(input);
-            COSString string = new COSString(array);
+            var array = input.readAllBytes();
+            var string = new COSString(array);
             return string.getString();
         }
         catch (IOException e)

@@ -18,7 +18,6 @@ package org.apache.pdfbox.examples.interactive.form;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import org.apache.pdfbox.cos.COSDictionary;
 import org.apache.pdfbox.cos.COSName;
@@ -65,7 +64,7 @@ public class CreateRadioButtons
             //acroForm.setNeedAppearances(true)
             
             document.getDocumentCatalog().setAcroForm(acroForm);
-            List<String> options = Arrays.asList("a", "b", "c");
+            var options = List.of("a", "b", "c");
             PDRadioButton radioButton = new PDRadioButton(acroForm);
             radioButton.setPartialName("MyRadioButton");
             radioButton.setExportValues(options);

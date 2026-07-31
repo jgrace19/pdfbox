@@ -218,7 +218,7 @@ public class COSWriterCompressionPool
         {
             return getElements(((COSDictionary) base).getValues());
         }
-        return Collections.emptyList();
+        return List.of();
     }
 
     /**

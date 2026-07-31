@@ -119,7 +119,7 @@ class TestIsartorValidation
             String fn = file.getName();
             if (props.getProperty(fn) != null)
             {
-                String expectedError = new StringTokenizer(props.getProperty(fn), "//").nextToken().trim();
+                String expectedError = new StringTokenizer(props.getProperty(fn), "//").nextToken().strip();
                 data.add(Arguments.of(file, expectedError));
             }
             else

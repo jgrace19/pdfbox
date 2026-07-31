@@ -770,7 +770,7 @@ public class COSParser extends BaseParser implements ICOSParser
             if (!endObjectKey.startsWith(ENDOBJ_STRING) && endObjectKey.startsWith(ENDSTREAM_STRING))
             {
                 endObjectKey = endObjectKey.substring(9).trim();
-                if (endObjectKey.length() == 0)
+                if (endObjectKey.isEmpty())
                 {
                     // no other characters in extra endstream line
                     // read next line

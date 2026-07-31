@@ -26,7 +26,7 @@ import java.net.URISyntaxException;
 
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
-import java.util.Arrays;
+import java.util.List;
 
 import javax.imageio.ImageIO;
 import javax.imageio.ImageReader;
@@ -284,7 +284,7 @@ class CCITTFactoryTest
         try (PDDocument document = new PDDocument())
         {
             String basePath = "src/test/resources/org/apache/pdfbox/pdmodel/graphics/image/ccittg3-garbage-padded-fields";
-            for (String ext : Arrays.asList(".tif", "-bigendian.tif"))
+            for (String ext : List.of(".tif", "-bigendian.tif"))
             {
                 String tiffPath = basePath + ext;
                 PDImageXObject ximage3 = CCITTFactory.createFromFile(document, new File(tiffPath));

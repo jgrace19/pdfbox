@@ -20,9 +20,9 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.GregorianCalendar;
 import java.util.List;
+import java.util.Map;
 
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDDocumentNameDictionary;
@@ -100,7 +100,7 @@ public class EmbeddedFiles
 
             // create a new tree node and add the embedded file
             PDEmbeddedFilesNameTreeNode treeNode = new PDEmbeddedFilesNameTreeNode();
-            treeNode.setNames( Collections.singletonMap( "My first attachment",  fs ) );
+            treeNode.setNames( Map.of( "My first attachment",  fs ) );
             // add the new node as kid to the root node
             List<PDEmbeddedFilesNameTreeNode> kids = new ArrayList<>();
             kids.add(treeNode);

@@ -165,7 +165,7 @@ public class PDPage implements COSObjectable, PDContentStream
         COSDictionary resourcesDictionary = pageResources.getCOSDictionary(kind);
         if (resourcesDictionary == null)
         {
-            return Collections.emptyList();
+            return List.of();
         }
         return resourcesDictionary.getValues().stream() //
                 .filter(COSObject.class::isInstance) //

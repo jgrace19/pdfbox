@@ -50,9 +50,9 @@ public class ToolTipController
     static List<String> getWords(String str)
     {
         List<String> words = new ArrayList<>();
-        for (String string : str.trim().split(" "))
+        for (String string : str.strip().split(" "))
         {
-            string = string.trim();
+            string = string.strip();
             if (!string.isEmpty() && !string.equals("\n"))
             {
                 words.add(string);
@@ -133,7 +133,7 @@ public class ToolTipController
                 {
                     return null;
                 }
-                previousRowText = previousRowText.trim();
+                previousRowText = previousRowText.strip();
                 if (isColorSpace(colorSpaceType, previousRowText))
                 {
                     return previousRowText.split(" ")[0];
@@ -159,7 +159,7 @@ public class ToolTipController
         {
             int start = Utilities.getWordStart(textComponent, offset);
             int end = Utilities.getWordEnd(textComponent, offset);
-            return textComponent.getDocument().getText(start, end - start + 1).trim();
+            return textComponent.getDocument().getText(start, end - start + 1).strip();
         }
         catch (BadLocationException e)
         {

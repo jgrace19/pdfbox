@@ -23,8 +23,6 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintStream;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -35,7 +33,6 @@ import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.contentstream.PDFGraphicsStreamEngine;
 import org.apache.pdfbox.cos.COSName;
 import org.apache.pdfbox.cos.COSStream;
-import org.apache.pdfbox.io.IOUtils;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.PDResources;
@@ -76,7 +73,7 @@ public final class ExtractImages implements Callable<Integer>
     @SuppressWarnings("squid:S106")
     private final PrintStream SYSERR;
 
-    private static final List<String> JPEG = Arrays.asList(
+    private static final List<String> JPEG = List.of(
             COSName.DCT_DECODE.getName(),
             COSName.DCT_DECODE_ABBREVIATION.getName());
 
@@ -394,7 +391,7 @@ public final class ExtractImages implements Callable<Integer>
                         // RGB or Gray colorspace: get and write the unmodified JPEG stream
                         try (InputStream is = pdImage.createInputStream(JPEG))
                         {
-                            IOUtils.copy(is, imageOutput);
+                            is.transferTo(imageOutput);
                         }
                     }
                     else
@@ -416,9 +413,9 @@ public final class ExtractImages implements Callable<Integer>
                     {
                         // RGB or Gray colorspace: get and write the unmodified JPEG2000 stream
                         try (InputStream data = pdImage.createInputStream(
-                                        Collections.singletonList(COSName.JPX_DECODE.getName())))
+                                        List.of(COSName.JPX_DECODE.getName())))
                         {
-                            IOUtils.copy(data, imageOutput);
+                            data.transferTo(imageOutput);
                         }
                     }
                     else

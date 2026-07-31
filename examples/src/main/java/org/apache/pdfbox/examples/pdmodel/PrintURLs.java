@@ -115,7 +115,7 @@ public final class PrintURLs
                         if (uri != null)
                         {
                             String urlText = stripper.getTextForRegion("" + j);
-                            System.out.println("Page " + pageNum + ":'" + urlText.trim() + "'=" + uri.getURI());
+                            System.out.println("Page " + pageNum + ":'" + urlText.strip() + "'=" + uri.getURI());
                         }
                     }
                 }

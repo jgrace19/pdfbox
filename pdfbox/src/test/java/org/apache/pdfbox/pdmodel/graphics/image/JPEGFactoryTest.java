@@ -25,13 +25,12 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
-import java.util.Arrays;
+import java.util.List;
 
 import javax.imageio.ImageIO;
 
 import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.cos.COSName;
-import org.apache.pdfbox.io.IOUtils;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.graphics.color.PDDeviceCMYK;
 import org.apache.pdfbox.pdmodel.graphics.color.PDDeviceGray;
@@ -169,13 +168,6 @@ class JPEGFactoryTest
     @Test
     void testCreateFromImageINT_ARGB() throws IOException
     {
-        // workaround Open JDK bug
-        // https://bugs.java.com/bugdatabase/JDK-7044758
-        if (System.getProperty("java.runtime.name").equals("OpenJDK Runtime Environment") &&
-            System.getProperty("java.specification.version").equals("1.8"))
-        {
-            return;
-        }
         try (InputStream is = JPEGFactoryTest.class.getResourceAsStream("jpeg.jpg"))
         {
             PDDocument document = new PDDocument();
@@ -214,15 +206,6 @@ class JPEGFactoryTest
     @Test
     void testCreateFromImage4BYTE_ABGR() throws IOException
     {
-        // workaround Open JDK bug
-        // http://bugs.java.com/bugdatabase/view_bug.do?bug_id=7044758
-        if (System.getProperty("java.runtime.name").equals("OpenJDK Runtime Environment")
-                && (System.getProperty("java.specification.version").equals("1.6")
-                || System.getProperty("java.specification.version").equals("1.7")
-                || System.getProperty("java.specification.version").equals("1.8")))
-        {
-            return;
-        }
         try (InputStream is = JPEGFactoryTest.class.getResourceAsStream("jpeg.jpg"))
         {
             PDDocument document = new PDDocument();
@@ -262,15 +245,6 @@ class JPEGFactoryTest
     @Test
     void testCreateFromImageUSHORT_555_RGB() throws IOException
     {
-        // workaround Open JDK bug
-        // http://bugs.java.com/bugdatabase/view_bug.do?bug_id=7044758
-        if (System.getProperty("java.runtime.name").equals("OpenJDK Runtime Environment")
-                && (System.getProperty("java.specification.version").equals("1.6")
-                || System.getProperty("java.specification.version").equals("1.7")
-                || System.getProperty("java.specification.version").equals("1.8")))
-        {
-            return;
-        }
         try (InputStream is = JPEGFactoryTest.class.getResourceAsStream("jpeg.jpg"))
         {
             PDDocument document = new PDDocument();
@@ -330,9 +304,9 @@ class JPEGFactoryTest
         {
             PDImageXObject img =
                     (PDImageXObject) doc.getPage(0).getResources().getXObject(COSName.getPDFName("Im1"));
-            try (InputStream dctStream = img.createInputStream(Arrays.asList(COSName.DCT_DECODE.getName())))
+            try (InputStream dctStream = img.createInputStream(List.of(COSName.DCT_DECODE.getName())))
             {
-                assertArrayEquals(IOUtils.toByteArray(expected), IOUtils.toByteArray(dctStream));
+                assertArrayEquals(expected.readAllBytes(), dctStream.readAllBytes());
             }
         }
     }

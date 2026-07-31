@@ -179,10 +179,9 @@ public class Tree extends JTree
         JMenuItem saveMenuItem = new JMenuItem("Save Raw Stream (" + getFilters(cosStream) + ") As...");
         saveMenuItem.addActionListener(actionEvent ->
         {
-            try
+            try (InputStream in = cosStream.createRawInputStream())
             {
-                byte[] bytes = IOUtils.toByteArray(cosStream.createRawInputStream());
-                saveStream(bytes, null, null);
+                saveStream(in.readAllBytes(), null, null);
             }
             catch (IOException ex)
             {
@@ -257,10 +256,9 @@ public class Tree extends JTree
         JMenuItem saveMenuItem = new JMenuItem("Save Stream As" + format + "...");
         saveMenuItem.addActionListener(actionEvent ->
         {
-            try
+            try (InputStream in = cosStream.createInputStream())
             {
-                byte[] bytes = IOUtils.toByteArray(cosStream.createInputStream());
-                saveStream(bytes, fileFilter, extension);
+                saveStream(in.readAllBytes(), fileFilter, extension);
             }
             catch (IOException ex)
             {
@@ -362,10 +360,9 @@ public class Tree extends JTree
 
         menuItem.addActionListener(actionEvent ->
         {
-            try
+            try (InputStream data = stream.createInputStream(stopFilters))
             {
-                InputStream data = stream.createInputStream(stopFilters);
-                saveStream(IOUtils.toByteArray(data), null, null);
+                saveStream(data.readAllBytes(), null, null);
             }
             catch (IOException ex)
             {

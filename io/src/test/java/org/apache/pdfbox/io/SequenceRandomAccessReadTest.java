@@ -19,8 +19,6 @@ package org.apache.pdfbox.io;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -40,12 +38,12 @@ class SequenceRandomAccessReadTest
     void TestCreateAndRead() throws IOException
     {
         String input1 = "This is a test string number 1";
-        RandomAccessReadBuffer randomAccessReadBuffer1 = new RandomAccessReadBuffer(
+        var randomAccessReadBuffer1 = new RandomAccessReadBuffer(
                 input1.getBytes());
         String input2 = "This is a test string number 2";
-        RandomAccessReadBuffer randomAccessReadBuffer2 = new RandomAccessReadBuffer(
+        var randomAccessReadBuffer2 = new RandomAccessReadBuffer(
                 input2.getBytes());
-        List<RandomAccessRead> inputList = Arrays.asList(randomAccessReadBuffer1,
+        List<RandomAccessRead> inputList = List.of(randomAccessReadBuffer1,
                 randomAccessReadBuffer2);
         try (SequenceRandomAccessRead sequenceRandomAccessRead = new SequenceRandomAccessRead(inputList))
         {
@@ -64,7 +62,7 @@ class SequenceRandomAccessReadTest
         assertThrows(IllegalArgumentException.class, () -> new SequenceRandomAccessRead(null));
 
         // test empty list
-        List<RandomAccessRead> emptyList = Collections.emptyList();
+        List<RandomAccessRead> emptyList = List.of();
         assertThrows(IllegalArgumentException.class, () -> new SequenceRandomAccessRead(emptyList));
 
         // test problematic list
@@ -75,12 +73,12 @@ class SequenceRandomAccessReadTest
     void TestSeekPeekAndRewind() throws IOException
     {
         String input1 = "01234567890123456789";
-        RandomAccessReadBuffer randomAccessReadBuffer1 = new RandomAccessReadBuffer(
+        var randomAccessReadBuffer1 = new RandomAccessReadBuffer(
                 input1.getBytes());
         String input2 = "abcdefghijklmnopqrst";
-        RandomAccessReadBuffer randomAccessReadBuffer2 = new RandomAccessReadBuffer(
+        var randomAccessReadBuffer2 = new RandomAccessReadBuffer(
                 input2.getBytes());
-        List<RandomAccessRead> inputList = Arrays.asList(randomAccessReadBuffer1,
+        List<RandomAccessRead> inputList = List.of(randomAccessReadBuffer1,
                 randomAccessReadBuffer2);
         // test seek, rewind and peek in the first part of the sequence
         try (SequenceRandomAccessRead sequenceRandomAccessRead = new SequenceRandomAccessRead(inputList))
@@ -113,12 +111,12 @@ class SequenceRandomAccessReadTest
     void TestBorderCases() throws IOException
     {
         String input1 = "01234567890123456789";
-        RandomAccessReadBuffer randomAccessReadBuffer1 = new RandomAccessReadBuffer(
+        var randomAccessReadBuffer1 = new RandomAccessReadBuffer(
                 input1.getBytes());
         String input2 = "abcdefghijklmnopqrst";
-        RandomAccessReadBuffer randomAccessReadBuffer2 = new RandomAccessReadBuffer(
+        var randomAccessReadBuffer2 = new RandomAccessReadBuffer(
                 input2.getBytes());
-        List<RandomAccessRead> inputList = Arrays.asList(randomAccessReadBuffer1,
+        List<RandomAccessRead> inputList = List.of(randomAccessReadBuffer1,
                 randomAccessReadBuffer2);
         // jump to the last byte of the first part of the sequence
         try (SequenceRandomAccessRead sequenceRandomAccessRead = new SequenceRandomAccessRead(inputList))
@@ -157,12 +155,12 @@ class SequenceRandomAccessReadTest
     void TestEOF() throws IOException
     {
         String input1 = "01234567890123456789";
-        RandomAccessReadBuffer randomAccessReadBuffer1 = new RandomAccessReadBuffer(
+        var randomAccessReadBuffer1 = new RandomAccessReadBuffer(
                 input1.getBytes());
         String input2 = "abcdefghijklmnopqrst";
-        RandomAccessReadBuffer randomAccessReadBuffer2 = new RandomAccessReadBuffer(
+        var randomAccessReadBuffer2 = new RandomAccessReadBuffer(
                 input2.getBytes());
-        List<RandomAccessRead> inputList = Arrays.asList(randomAccessReadBuffer1,
+        List<RandomAccessRead> inputList = List.of(randomAccessReadBuffer1,
                 randomAccessReadBuffer2);
         SequenceRandomAccessRead sequenceRandomAccessRead = new SequenceRandomAccessRead(inputList);
 
@@ -203,14 +201,14 @@ class SequenceRandomAccessReadTest
     void TestEmptyStream() throws IOException
     {
         String input1 = "01234567890123456789";
-        RandomAccessReadBuffer randomAccessReadBuffer1 = new RandomAccessReadBuffer(
+        var randomAccessReadBuffer1 = new RandomAccessReadBuffer(
                 input1.getBytes());
         String input2 = "abcdefghijklmnopqrst";
-        RandomAccessReadBuffer randomAccessReadBuffer2 = new RandomAccessReadBuffer(
+        var randomAccessReadBuffer2 = new RandomAccessReadBuffer(
                 input2.getBytes());
-        RandomAccessReadBuffer emptyBuffer = new RandomAccessReadBuffer("".getBytes());
+        var emptyBuffer = new RandomAccessReadBuffer("".getBytes());
 
-        List<RandomAccessRead> inputList = Arrays.asList(randomAccessReadBuffer1, emptyBuffer,
+        List<RandomAccessRead> inputList = List.of(randomAccessReadBuffer1, emptyBuffer,
                 randomAccessReadBuffer2);
 
         try (SequenceRandomAccessRead sequenceRandomAccessRead = new SequenceRandomAccessRead(inputList))

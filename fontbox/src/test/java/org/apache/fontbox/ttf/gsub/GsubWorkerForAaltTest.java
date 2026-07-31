@@ -20,7 +20,6 @@ package org.apache.fontbox.ttf.gsub;
 import java.io.IOException;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 import org.apache.fontbox.ttf.CmapLookup;
@@ -54,7 +53,7 @@ class GsubWorkerForAaltTest
 
         // Values should be the same you get by looking at the GSUB lookup lists 12 or 13 with 
         // a font tool
-        assertEquals(Arrays.asList(1139, 1562, 1477),
+        assertEquals(List.of(1139, 1562, 1477),
                 gsubWorkerForAlt.applyTransforms(getGlyphIds("Abc", cmapLookup)));
     }
 

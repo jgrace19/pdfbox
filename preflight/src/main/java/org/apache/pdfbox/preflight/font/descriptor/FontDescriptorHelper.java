@@ -39,7 +39,6 @@ import java.util.Set;
 import org.apache.pdfbox.cos.COSBase;
 import org.apache.pdfbox.cos.COSDictionary;
 import org.apache.pdfbox.cos.COSName;
-import org.apache.pdfbox.io.IOUtils;
 import org.apache.pdfbox.pdmodel.common.PDMetadata;
 import org.apache.pdfbox.pdmodel.common.PDStream;
 import org.apache.pdfbox.pdmodel.font.PDFont;
@@ -260,7 +259,7 @@ public abstract class FontDescriptorHelper<T extends FontContainer>
     {
         try (InputStream metaDataContent = metadata.createInputStream())
         {
-            return IOUtils.toByteArray(metaDataContent);
+            return metaDataContent.readAllBytes();
         }
         catch (IOException e)
         {
