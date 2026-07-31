@@ -20,7 +20,6 @@ package org.apache.pdfbox.io;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -64,7 +63,7 @@ class SequenceRandomAccessReadTest
         assertThrows(IllegalArgumentException.class, () -> new SequenceRandomAccessRead(null));
 
         // test empty list
-        List<RandomAccessRead> emptyList = Collections.emptyList();
+        List<RandomAccessRead> emptyList = List.of();
         assertThrows(IllegalArgumentException.class, () -> new SequenceRandomAccessRead(emptyList));
 
         // test problematic list

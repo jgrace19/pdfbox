@@ -22,7 +22,6 @@ import java.awt.print.PrinterJob;
 import java.io.File;
 import java.io.IOException;
 import java.io.PrintStream;
-import java.lang.reflect.Constructor;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -325,36 +324,16 @@ public final class PrintPDF implements Callable<Integer>
     }
 
     /**
-     * Wraps the MediaTray object into a sun.print.SunAlternateMedia class if it exists. This allows to
-     * select both tray and paper size when printing.
+     * Returns the MediaTray for print attributes. Tray+paper-size combination via
+     * sun.print.SunAlternateMedia was only available on Java 8 and is intentionally
+     * omitted on the Java 11 baseline.
      *
      * @param mediaTray a MediaTray object.
-     * @return a wrapped MediaTray object or the original MediaTray object.
+     * @return the MediaTray attribute to use.
      */
     private Attribute toPossibleAlternateMedia(MediaTray mediaTray)
     {
-        if (mediaSize == null)
-        {
-            // lets use this only if REALLY needed
-            return mediaTray;
-        }
-        String version = System.getProperty("java.specification.version");
-        if (!"1.8".equals(version))
-        {
-            // only for 1.8; jdk11 will display a nasty warning
-            return mediaTray;
-        }
-        try
-        {
-            // https://kbdeveloper.qoppa.com/selecting-both-tray-and-paper-size-when-printing-in-java/
-            Class<?> clazz = Class.forName("sun.print.SunAlternateMedia");
-            Constructor<?> ctor = clazz.getDeclaredConstructor(Media.class);
-            return (Attribute) ctor.newInstance(mediaTray);
-        }
-        catch (ReflectiveOperationException | IllegalArgumentException ex)
-        {
-            return mediaTray;
-        }
+        return mediaTray;
     }
 
     @Command(name = "listPrinters", description = "list available printers", helpCommand = true)

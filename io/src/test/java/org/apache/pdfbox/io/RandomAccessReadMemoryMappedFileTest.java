@@ -26,7 +26,6 @@ import java.io.IOException;
 import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 
 import org.junit.jupiter.api.Assertions;
@@ -54,7 +53,7 @@ class RandomAccessReadMemoryMappedFileTest
     void testPathConstructor() throws IOException, URISyntaxException
     {
         try (RandomAccessRead randomAccessSource = new RandomAccessReadMemoryMappedFile(
-                Paths.get(getClass().getResource("RandomAccessReadFile1.txt").toURI())))
+                Path.of(getClass().getResource("RandomAccessReadFile1.txt").toURI())))
         {
             assertEquals(130, randomAccessSource.length());
         }
