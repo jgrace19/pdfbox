@@ -138,3 +138,44 @@ tracker, pull request, comment, or external service.
 - Avoid introducing new runtime dependencies unless necessary.
   Security-sensitive or cryptographic dependencies require maintainer review.
 - For questions, use the [Users Mailing List](https://pdfbox.apache.org/mailinglists.html).
+
+## Cursor Cloud specific instructions
+
+Durable, non-obvious notes for agents working in the Cursor Cloud environment.
+Standard build/test commands are already documented above (see **Building**) and
+in `README.md`; this section only covers environment gotchas.
+
+- **Maven version matters.** The `trunk` build enforces Maven **>= 3.9**
+  (`maven-enforcer-plugin`). The environment ships Maven `3.9.9` at
+  `/opt/apache-maven-3.9.9`, symlinked as `/usr/local/bin/mvn` (which precedes
+  the apt-provided `/usr/bin/mvn`, an incompatible `3.8.7`). Always invoke `mvn`
+  via `PATH`; do not call `/usr/bin/mvn` directly or the enforcer will fail with
+  "not in the allowed range [3.9,)".
+- **Java:** JDK 21 is installed. `trunk` only requires Java 11+, so 21 is fine.
+- **Restricted egress.** Outbound network is allowlisted. Maven Central is
+  reachable via `repo.maven.apache.org` (Maven's default), but many other
+  mirrors (`repo1.maven.org`, `dlcdn.apache.org`, `archive.apache.org`) are
+  blocked and fail with connection resets. Dependencies resolve fine on the
+  default central repo.
+- **Lint = Checkstyle.** Run `mvn checkstyle:check` (config `checkstyle.xml` per
+  module). Note Checkstyle and the build-time `checkstyle:check` execution are
+  **skipped when `-DskipTests` is set**, so a `-DskipTests` build does not lint.
+- **Runnable CLI app.** The standalone command-line tool is built at
+  `app/target/pdfbox-app-<version>.jar`. Run it with
+  `java -jar app/target/pdfbox-app-*.jar <subcommand>` (e.g. `version`,
+  `fromtext`, `export:text`, `render`, `merge`, `encrypt`). PDFBox has no
+  long-running server; it is a library plus this CLI.
+- **Debugger** (`debugger`/`debugger-app`) is a Swing GUI and needs a display;
+  the CLI `debug` subcommand is only registered in non-headless environments.
+- A full `mvn clean install` compiles and tests every module and can take a
+  while; use `-pl <module>` (e.g. `-pl fontbox`) to build/test a single module.
+- **Full test suite & known network-only failures.** `mvn test` runs ~2048
+  tests across the modules. All library modules (`io`, `fontbox`, `xmpbox`, the
+  `pdfbox` core, `tools`, layout) pass. Under the restricted egress, the only
+  failures are in the `examples` module: `TestCreateSignature.testCRL` and
+  `TestCreateSignature.testAddValidationInformation`. These are **not code
+  defects** — they download certificate revocation lists / timestamp-authority
+  chains from external hosts (e.g. `crl.geotrust.com`) that are not on the
+  egress allowlist, so they fail with `FileNotFoundException`/no-issuer-cert.
+  Skip them with `-pl '!examples'` or `-Dtest='!TestCreateSignature'` when you
+  need a fully green run without external network access.
