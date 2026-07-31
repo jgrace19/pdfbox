@@ -27,7 +27,6 @@ import static org.apache.pdfbox.preflight.PreflightConstants.ERROR_FONTS_METRICS
 import static org.apache.pdfbox.preflight.PreflightConstants.ERROR_FONTS_TYPE3_DAMAGED;
 
 import java.io.IOException;
-import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 
@@ -366,7 +365,7 @@ public class Type3FontValidator extends FontValidator<Type3Container>
         {
             return array.toCOSNumberFloatList();
         }
-        return Collections.emptyList();
+        return List.of();
     }
 
     private PDType3CharProc getCharProc(int code)

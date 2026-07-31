@@ -18,7 +18,6 @@ package org.apache.fontbox.cff;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
 import org.apache.fontbox.cff.CharStringCommand.Type1KeyWord;
@@ -130,7 +129,7 @@ public class Type2CharString extends Type1CharString
         if (type2KeyWord == null)
         {
             addCommand(numbers, command);
-            return Collections.emptyList();
+            return List.of();
         }
         switch (type2KeyWord)
         {
@@ -258,7 +257,7 @@ public class Type2CharString extends Type1CharString
             addCommand(numbers, command);
             break;
         }
-        return Collections.emptyList();
+        return List.of();
     }
 
     private List<Number> clearStack(List<Number> numbers, boolean flag)
@@ -303,7 +302,7 @@ public class Type2CharString extends Type1CharString
                 : null;
         if (command != null && command.getType1KeyWord() != Type1KeyWord.CLOSEPATH)
         {
-            addCommand(Collections.emptyList(), CharStringCommand.COMMAND_CLOSEPATH);
+            addCommand(List.of(), CharStringCommand.COMMAND_CLOSEPATH);
         }
     }
 

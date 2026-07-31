@@ -23,7 +23,6 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.concurrent.TimeUnit;
 
 import javax.imageio.ImageIO;
@@ -48,7 +47,7 @@ public class Rendering {
         System.setProperty("org.apache.commons.logging.Log",
                      "org.apache.commons.logging.impl.NoOpLog");
         java.util.logging.Logger.getLogger("org.apache").setLevel(java.util.logging.Level.OFF);
-        Path path = Paths.get(RENDER_OUTPUT_DIR);
+        Path path = Path.of(RENDER_OUTPUT_DIR);
         try {
             Files.createDirectories(path);
         } catch (IOException e) {

@@ -46,7 +46,7 @@ public class CmapSubtable implements CmapLookup
     private long subTableOffset;
     private int[] glyphIdToCharacterCode;
     private final Map<Integer, List<Integer>> glyphIdToCharacterCodeMultiple = new HashMap<>();
-    private Map<Integer, Integer> characterCodeToGlyphId = Collections.emptyMap();
+    private Map<Integer, Integer> characterCodeToGlyphId = Map.of();
 
     /**
      * This will read the required data from the stream.
@@ -683,7 +683,7 @@ public class CmapSubtable implements CmapLookup
         }
         else
         {
-            codes = Collections.singletonList(code);
+            codes = List.of(code);
         }
         return codes;
     }

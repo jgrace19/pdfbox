@@ -20,7 +20,6 @@ package org.apache.fontbox.ttf.gsub;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 
@@ -167,7 +166,7 @@ class CompoundCharacterTokenizerTest
         List<String> tokens = tokenizer.tokenize(text);
 
         // then
-        assertEquals(Collections.singletonList("_100_101_102_103_104_"), tokens);
+        assertEquals(List.of("_100_101_102_103_104_"), tokens);
     }
 
 }
